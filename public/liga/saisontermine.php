@@ -31,11 +31,11 @@ include Env::BASE_PATH . '/templates/header.tmp.php'; ?>
         </tr>
         <tr>
             <td class="w3-primary-3">B-Finalwochenende</td>
-            <td>12. Juni 2027 + 13. Juni 2027</td>
+            <td>12. + 13. Juni 2027</td>
         </tr>
         <tr>
             <td class="w3-primary-3">Deutsche Meisterschaft</td>
-            <td>19. Juni 2027 + 20. Juni 2027</td>
+            <td>19. + 20. Juni 2027</td>
         </tr>
     </table>
 </div>
@@ -47,15 +47,15 @@ include Env::BASE_PATH . '/templates/header.tmp.php'; ?>
         </tr>
         <tr>
             <td class="w3-primary-3">Reguläre Spielzeit</td>
-            <td>Termine folgen</td>
+            <td>14. August 2027 - 14. Mai 2028</td>
         </tr>
         <tr>
             <td class="w3-primary-3">B-Finalwochenende</td>
-            <td>Termine folgen</td>
+            <td>10. + 11. Juni 2028</td>
         </tr>
         <tr>
             <td class="w3-primary-3">Deutsche Meisterschaft</td>
-            <td>Termine folgen</td>
+            <td>17. + 18. Juni 2028</td>
         </tr>
     </table>
 </div>
