@@ -24,6 +24,45 @@
         </p>
     </div>
 
+    <?php if ($art_block_split ?? false): ?>
+    <!-- LA: Turnierart und Turnierblock getrennt bearbeiten -->
+    <?php
+        $art_options = [
+            'I' => 'Blockeigenes Turnier (I)',
+            'II' => 'Blockhöheres Turnier (II)',
+            'fixed' => 'Fixierter Turnierblock',
+            'final' => 'Abschlussturnier',
+            'spass' => 'Spaßturnier',
+        ];
+        $block_options = Config::BLOCK_ALL;
+        if (($turnier_block ?? null) !== null && !in_array($turnier_block, $block_options, true)) {
+            $block_options[] = $turnier_block; // Unbekannten aktuellen Block trotzdem anzeigen
+        }
+    ?>
+    <div>
+        <p>
+            <label class="w3-text-primary" for="art">Turnierart<span class="w3-text-secondary">*</span></label>
+            <select required class="w3-select w3-border w3-border-primary w3-padding" id="art" name="art">
+                <?php foreach ($art_options as $value => $label): ?>
+                    <option <?php if (($turnier_art ?? '') === $value): ?> selected <?php endif; ?> value="<?= $value ?>"><?= $label ?></option>
+                <?php endforeach; ?>
+            </select>
+        </p>
+        <p>
+            <label class="w3-text-primary" for="block">Turnierblock</label>
+            <select class="w3-select w3-border w3-border-primary w3-padding" id="block" name="block">
+                <option <?php if (($turnier_block ?? null) === null): ?> selected <?php endif; ?> value="">Kein Block</option>
+                <?php foreach ($block_options as $block): ?>
+                    <option <?php if (($turnier_block ?? null) === $block): ?> selected <?php endif; ?> value="<?= e($block) ?>"><?= e($block) ?></option>
+                <?php endforeach; ?>
+            </select>
+        </p>
+        <p class="w3-small w3-text-grey">
+            Ausrichterblock: <?= e($ausrichter_block) ?>.
+            I: Turnierblock = Ausrichterblock. II: Turnierblock höher als Ausrichterblock.
+        </p>
+    </div>
+    <?php else: ?>
     <div>
         <p>
             <label class="w3-text-primary" for="art_block">Turnierblock<span class="w3-text-secondary">*</span></label>
@@ -48,6 +87,7 @@
             </select>
         </p>
     </div>
+    <?php endif; ?>
 
     <div id="immediately_open_div">
         <p>
