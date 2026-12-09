@@ -31,20 +31,20 @@
                 <option value="" disabled selected>Wähle einen Turnierblock</option>
                 <!-- Blockhöhere Turniere -->
                 <?php foreach ($block_higher as $block): ?>
-                    <option <?php if (($turnier_block ?? '') === $block): ?> selected <?php endif; ?> value='II_<?=$block?>'><?=$block?>: Blockhöheres Turnier (II)</option>
+                    <option <?php if (($turnier_art_block ?? '') === 'II_' . $block): ?> selected <?php endif; ?> value='II_<?=$block?>'><?=$block?>: Blockhöheres Turnier (II)</option>
                 <?php endforeach; ?>
                 <!-- Blockeigenes Turnier -->
-                <option <?php if (($turnier_block ?? '') === $ausrichter_block) {?> selected <?php } ?> value=I_<?= $ausrichter_block ?>><?= $ausrichter_block?>: Blockeigenes Turnier (I)</option>
+                <option <?php if (($turnier_art_block ?? '') === 'I_' . $ausrichter_block) {?> selected <?php } ?> value=I_<?= $ausrichter_block ?>><?= $ausrichter_block?>: Blockeigenes Turnier (I)</option>
                 <?php if (Helper::$ligacenter): ?>
                     <!-- LA: Turnier mit fixiertem Block -->
                     <?php foreach (Config::BLOCK as $block): ?>
-                        <option <?php if (($turnier_art_block ?? '') === $block): ?> selected <?php endif; ?> value='fixed_<?=$block?>'><?=$block?>: Fixierter Turnierblock</option>
+                        <option <?php if (($turnier_art_block ?? '') === 'fixed_' . $block): ?> selected <?php endif; ?> value='fixed_<?=$block?>'><?=$block?>: Fixierter Turnierblock</option>
                     <?php endforeach; ?>
                     <!-- LA: Abschlussturnier -->
-                    <option value='final'>Abschlussturnier</option>
+                    <option <?php if (($turnier_art_block ?? '') === 'final') {?> selected <?php } ?> value='final'>Abschlussturnier</option>
                 <?php endif; ?>
                 <!-- Spaßturnier -->
-                <option <?php if (($turnier_block ?? '') == 'spass') {?> selected <?php } ?> value="spass">Spaßturnier</option>
+                <option <?php if (($turnier_art_block ?? '') === 'spass') {?> selected <?php } ?> value="spass">Spaßturnier</option>
             </select>
         </p>
     </div>

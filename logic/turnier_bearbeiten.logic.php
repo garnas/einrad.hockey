@@ -92,6 +92,18 @@ if (isset($_POST['change_turnier'])) {
         $phase = (!isset($_POST['phase']) || $_POST['phase'] === '') ? $turnier->getPhase() : $_POST['phase'];
         $turnier->setDatum($datum);
         $turnier->setDatumBis($datum_bis);
+
+        // Turnierblock und -art
+        if (!empty($_POST['art_block'])) {
+            $turnier_art_block = (string) $_POST['art_block'];
+            [$art, $block] = str_contains($turnier_art_block, "_")
+                ? explode("_", $turnier_art_block, 2)
+                : [$turnier_art_block, null];
+            $turnier
+                ->setArt($art)
+                ->setBlock($block)
+                ->setBlockFixed($art === 'fixed' ? "Ja" : "Nein");
+        }
     }
 
     $plaetze_before = $turnier->getDetails()->getPlaetze();
