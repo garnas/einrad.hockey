@@ -75,12 +75,6 @@ $getRowColor = static function ($result) {
 /////////////////////////////////////////////////////////////////////////////
 include '../../templates/header.tmp.php'; ?>
 
-    <h1 class="w3-text-primary">Schiri Dashboard</h1>
-<?= HTML::link(Env::BASE_URL . "/schiricenter/schiritest_stats.php",
-    "Excel-Datei Auswertung",
-    "true",
-    "launch") ?>
-
     <script src="<?= Env::BASE_URL ?>/javascript/jquery.min.js?v=20250825"></script>
     <script>
         //Turnierergebnisse filtern
@@ -94,7 +88,7 @@ include '../../templates/header.tmp.php'; ?>
         });
     </script>
 
-    <h1 class="w3-text-grey">Schiri-Pipeline</h1>
+    <h1 class="w3-text-primary">Schiri-Pipeline</h1>
     <div class="w3-section w3-text-grey w3-border-bottom" style="width: 250px;">
         <?= Html::icon("search") ?><input id="myInput" class='w3-padding w3-border-0' style="width: 225px;"
                                           type="text" placeholder="Schiri suchen">
