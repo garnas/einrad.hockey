@@ -125,6 +125,12 @@ include '../../templates/header.tmp.php'; ?>
                         value='<?= Config::SAISON ?>'>
                     bis inkl. Saison <?= Html::get_saison_string() ?>
                 </option>
+                <?php // Eine abgelaufene Lizenz muss auswählbar bleiben, damit sie beim Speichern nicht überschrieben wird?>
+                <?php if ($spieler->getSchiri() !== null && !in_array($spieler->getSchiri(), [Config::SAISON, Config::SAISON + 1, Config::SAISON + 2], true)): ?>
+                    <option selected value='<?= $spieler->getSchiri() ?>'>
+                        bis inkl. Saison <?= Html::get_saison_string($spieler->getSchiri()) ?>
+                    </option>
+                <?php endif; ?>
                 <option <?= (null === $spieler->getSchiri()) ? 'selected' : '' ?>
                         value=''>kein Schiri
                 </option>

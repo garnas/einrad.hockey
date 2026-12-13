@@ -3,7 +3,7 @@
 ////////////////////////////////////LOGIK////////////////////////////////////
 /////////////////////////////////////////////////////////////////////////////
 require_once '../../init.php';
-require_once '../../logic/session_la.logic.php'; //Auth
+require_once '../../logic/session_sa.logic.php'; //Auth
 
 $sql = "
             SELECT schiri_test_id,
@@ -75,12 +75,6 @@ $getRowColor = static function ($result) {
 /////////////////////////////////////////////////////////////////////////////
 include '../../templates/header.tmp.php'; ?>
 
-    <h1 class="w3-text-primary">Schiri Dashboard</h1>
-<?= HTML::link(Env::BASE_URL . "/schiricenter/schiritest_stats.php",
-    "Excel-Datei Auswertung",
-    "true",
-    "launch") ?>
-
     <script src="<?= Env::BASE_URL ?>/javascript/jquery.min.js?v=20250825"></script>
     <script>
         //Turnierergebnisse filtern
@@ -94,7 +88,7 @@ include '../../templates/header.tmp.php'; ?>
         });
     </script>
 
-    <h1 class="w3-text-grey">Schiri-Pipeline</h1>
+    <h1 class="w3-text-primary">Schiri-Pipeline</h1>
     <div class="w3-section w3-text-grey w3-border-bottom" style="width: 250px;">
         <?= Html::icon("search") ?><input id="myInput" class='w3-padding w3-border-0' style="width: 225px;"
                                           type="text" placeholder="Schiri suchen">
@@ -114,7 +108,7 @@ include '../../templates/header.tmp.php'; ?>
                 <tr class="<?= $getRowColor($result) ?>">
                     <td><span class="w3-small"><?= $result["teamname"] ?></span></td>
                     <td>
-                        <?= $result["vorname"] . " " . mb_substr($result["nachname"], 0, 3, "UTF-8") . "." ?> <br>
+                        <?= $result["vorname"] . " " . $result["nachname"] ?> <br>
                         <span class="w3-small"><?= $result["spieler_email"] ?></span>
                     </td>
                     <td><?= ($result["bestanden"] == "Ja") ? Html::icon("check_circle_outline") : $result["bestanden"] ?></td>

@@ -124,7 +124,7 @@ class Nav
     public static function get_lc_start(): array
     {
         return [
-            [Env::BASE_URL . "/schiricenter/schiritest_erstellen.php", "Schiritest", "w3-secondary"],
+            [Env::BASE_URL . "/schiricenter/sc_start.php", "Schiricenter", "w3-secondary"],
             [Env::BASE_URL . "/ligacenter/lc_turnierliste.php", "Turniere verwalten", "w3-primary"],
             [Env::BASE_URL . "/ligacenter/lc_turnier_erstellen.php", "Turnier erstellen", "w3-primary"],
             [Env::BASE_URL . "/ligacenter/lc_kontaktcenter.php", "Kontaktcenter", "w3-tertiary"],
@@ -155,7 +155,6 @@ class Nav
             [Env::BASE_URL . "/ligacenter/lc_spielerstats.php", "spieler.xlsx", "w3-light-grey"],
             [Env::BASE_URL . "/ligacenter/lc_teamstats.php", "teams.xlsx", "w3-light-grey"],
             [Env::BASE_URL . "/ligacenter/lc_leihestats.php", "leihe.xlsx", "w3-light-grey"],
-            [Env::BASE_URL . "/schiricenter/schiritest_stats.php", "schiritest.xlsx", "w3-light-grey"],
         ];
     }
 
@@ -232,6 +231,19 @@ class Nav
             [Env::BASE_URL . "/liga/neues.php", "Neuigkeit bearbeiten", "w3-tertiary"],
             [Env::BASE_URL . "/oefficenter/oc_pw_aendern.php", "Passwort ändern", "w3-grey"],
             [Env::BASE_URL . "/oefficenter/oc_logout.php", "Logout", "w3-grey"],
+        ];
+    }
+
+    public static function get_sc_start(): array
+    {
+        return [
+            [Env::BASE_URL . "/schiricenter/sc_dashboard.php", "Schiri-Dashboard", "w3-green"],
+            [Env::BASE_URL . "/schiricenter/sc_pipeline.php", "Schiri-Pipeline", "w3-green"],
+            [Env::BASE_URL . "/schiricenter/schiritest_erstellen.php", "Schiritest erstellen", "w3-secondary"],
+            [Env::BASE_URL . "/schiricenter/sc_schiri_eintragen.php", "Schiristatus ändern", "w3-secondary"],
+            [Env::BASE_URL . "/schiricenter/schiritest_stats.php", "schiritest.xlsx", "w3-light-grey"],
+            [Env::BASE_URL . "/schiricenter/sc_pw_aendern.php", "Passwort ändern", "w3-grey"],
+            [Env::BASE_URL . "/schiricenter/sc_logout.php", "Logout", "w3-grey"],
         ];
     }
 }

@@ -24,6 +24,10 @@ system/logs/
 # Visual Studio Code
 .vscode/
 
+# Zed
+.zed/
+.phpactor.json
+
 # npm
 node_modules/
 
