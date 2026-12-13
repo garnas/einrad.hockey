@@ -47,7 +47,7 @@ test.describe('Login Ligaleitung (login.php)', () => {
         await loginAbschicken(page, SA_LOGIN, LIGALEITUNG_PASSWORT);
 
         await expect(page).toHaveURL(/schiricenter\/sc_start\.php/);
-        await expect(page.getByRole('heading', { name: 'Hallo Schiriausschuss!' })).toBeVisible();
+        await expect(page.getByRole('heading', { name: 'Willkommen im Schiricenter!' })).toBeVisible();
     });
 
     test('falsches Passwort wird abgelehnt', async ({ page }) => {
@@ -114,9 +114,9 @@ test.describe('Login Ligaleitung (login.php)', () => {
         await expect(page).toHaveURL(/schiricenter\/schiritest_erstellen\.php/);
         await expect(page.getByRole('heading', { name: 'Schiritest erstellen' })).toBeVisible();
 
-        await page.goto('/schiricenter/dashboard.php');
-        await expect(page).toHaveURL(/schiricenter\/dashboard\.php/);
-        await expect(page.getByRole('heading', { name: 'Schiri Dashboard' })).toBeVisible();
+        await page.goto('/schiricenter/sc_pipeline.php');
+        await expect(page).toHaveURL(/schiricenter\/sc_pipeline\.php/);
+        await expect(page.getByRole('heading', { name: 'Schiri-Pipeline' })).toBeVisible();
 
         await page.goto('/ligacenter/lc_start.php');
         await expect(page).not.toHaveURL(/ligacenter\//);

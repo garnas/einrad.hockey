@@ -33,3 +33,6 @@ export const OA_VORNAME = 'Olga';
 export const SA_LOGIN = 'playwright-sa-login';
 export const SA_PW_LOGIN = 'playwright-sa-pw';
 export const SCHIRIAUSBILDER_LOGIN = 'playwright-schiriausbilder';
+
+// Wird an provision-schiri.php übergeben
+export const SCHIRI_TEAM_NAME = 'Playwright-Schiri-Team';
