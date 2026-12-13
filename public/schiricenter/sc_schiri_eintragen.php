@@ -26,7 +26,7 @@ if (isset($spieler, $_POST['schiri_eintragen'])) {
     $team = $spieler->getTeam();
     if ($team !== null && FreilosService::handleSchiriFreilos($team)) {
         TeamRepository::get()->speichern($team);
-        Html::info("Schirifreilos erhalten!");
+        Html::info($spieler->getTeam()->getName() . " haben ein Schirifreilos erhalten.");
     }
 }
 
