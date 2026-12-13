@@ -140,14 +140,14 @@ test.describe('Login Ligaleitung (login.php)', () => {
     });
 
     test('nach dem Login wird auf die ursprünglich aufgerufene Schiricenter-Seite weitergeleitet', async ({ page }) => {
-        await page.goto('/schiricenter/dashboard.php');
+        await page.goto('/schiricenter/sc_dashboard.php');
         await expect(page).toHaveURL(/\/login\.php\?redirect/);
 
         await page.locator('#login').fill(SA_LOGIN);
         await page.locator('#passwort').fill(LIGALEITUNG_PASSWORT);
         await page.locator('button[name="login"]').click();
 
-        await expect(page).toHaveURL(/schiricenter\/dashboard\.php/);
+        await expect(page).toHaveURL(/schiricenter\/sc_dashboard\.php/);
     });
 
     test('Ligaausschuss kann sich ausloggen', async ({ page }) => {
