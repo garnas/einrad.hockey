@@ -16,7 +16,7 @@
             >
             <datalist id="spielerliste">
                 <?php foreach ($spielerAlle as $s) { ?>
-                <option value='<?= $s->getSpielerId() . ' | ' . $s->getName() ?>'>
+                <option value='<?= $s->getSpielerId() . ' | ' . $s->getName() . ' | ' . $s->getTeam()?->getName()?>'>
                     <?php } //end foreach?>
             </datalist>
         </p>
