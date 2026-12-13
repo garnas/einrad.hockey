@@ -108,7 +108,7 @@ include '../../templates/header.tmp.php'; ?>
                 <tr class="<?= $getRowColor($result) ?>">
                     <td><span class="w3-small"><?= $result["teamname"] ?></span></td>
                     <td>
-                        <?= $result["vorname"] . " " . mb_substr($result["nachname"], 0, 3, "UTF-8") . "." ?> <br>
+                        <?= $result["vorname"] . " " . $result["nachname"] ?> <br>
                         <span class="w3-small"><?= $result["spieler_email"] ?></span>
                     </td>
                     <td><?= ($result["bestanden"] == "Ja") ? Html::icon("check_circle_outline") : $result["bestanden"] ?></td>
