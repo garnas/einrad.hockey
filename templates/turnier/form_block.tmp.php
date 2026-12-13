@@ -38,7 +38,7 @@
         if (($turnier_block ?? null) !== null && !in_array($turnier_block, $block_options, true)) {
             $block_options[] = $turnier_block; // Unbekannten aktuellen Block trotzdem anzeigen
         }
-    ?>
+        ?>
     <div>
         <p>
             <label class="w3-text-primary" for="art">Turnierart<span class="w3-text-secondary">*</span></label>
