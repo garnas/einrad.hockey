@@ -79,6 +79,74 @@ class SpielerRepository
         return $query->getQuery()->getResult();
     }
 
+    /**
+     * Gültige Schiris je Ablaufsaison. Gültig ist ein Status wie in Spieler::isSchiri()
+     * @return array<array{schiri: int, anzahl: int, junior: int}>
+     */
+    public function gueltigeSchirisJeSaison(int $saison = Config::SAISON): array
+    {
+        return DoctrineWrapper::manager()
+            ->createQueryBuilder()
+            ->select('s.schiri', 'COUNT(s.spielerId) AS anzahl')
+            ->addSelect("SUM(CASE WHEN s.junior = 'Ja' THEN 1 ELSE 0 END) AS junior")
+            ->from(Spieler::class, 's')
+            ->andWhere('s.schiri >= :saison')
+            ->groupBy('s.schiri')
+            ->orderBy('s.schiri', 'ASC')
+            ->setParameter('saison', $saison)
+            ->getQuery()
+            ->getArrayResult();
+    }
+
+    /**
+     * Abgelaufene Schirilizenzen je Ablaufsaison, nur Spieler im Saisonkader aktiver Ligateams
+     * @return array<array{schiri: int, anzahl: int, junior: int}>
+     */
+    public function abgelaufeneSchirisJeSaison(int $saison = Config::SAISON): array
+    {
+        return DoctrineWrapper::manager()
+            ->createQueryBuilder()
+            ->select('s.schiri', 'COUNT(s.spielerId) AS anzahl')
+            ->addSelect("SUM(CASE WHEN s.junior = 'Ja' THEN 1 ELSE 0 END) AS junior")
+            ->from(Spieler::class, 's')
+            ->innerJoin('s.team', 't')
+            ->andWhere('s.schiri > 0')
+            ->andWhere('s.schiri < :saison')
+            ->andWhere('s.letzteSaison = :saison')
+            ->andWhere("t.aktiv = 'Ja'")
+            ->andWhere("t.ligateam = 'Ja'")
+            ->groupBy('s.schiri')
+            ->orderBy('s.schiri', 'DESC')
+            ->setParameter('saison', $saison)
+            ->getQuery()
+            ->getArrayResult();
+    }
+
+    /**
+     * Aktive Ligateams mit mindestens zwei gültigen Schiris im Kader der Saison (wie beim Schirifreilos)
+     * @return array<array{teamname: string, anzahl: int, junior: int}>
+     */
+    public function teamsMitZweiSchiris(int $saison = Config::SAISON): array
+    {
+        return DoctrineWrapper::manager()
+            ->createQueryBuilder()
+            ->select('t.name AS teamname', 'COUNT(s.spielerId) AS anzahl')
+            ->addSelect("SUM(CASE WHEN s.junior = 'Ja' THEN 1 ELSE 0 END) AS junior")
+            ->from(Spieler::class, 's')
+            ->innerJoin('s.team', 't')
+            ->andWhere('s.schiri >= :saison')
+            ->andWhere('s.letzteSaison = :saison')
+            ->andWhere("t.aktiv = 'Ja'")
+            ->andWhere("t.ligateam = 'Ja'")
+            ->groupBy('t.id', 't.name')
+            ->having('COUNT(s.spielerId) >= 2')
+            ->orderBy('anzahl', 'DESC')
+            ->addOrderBy('t.name', 'ASC')
+            ->setParameter('saison', $saison)
+            ->getQuery()
+            ->getArrayResult();
+    }
+
     public function speichern(Spieler $spieler): void
     {
         DoctrineWrapper::manager()->persist($spieler);

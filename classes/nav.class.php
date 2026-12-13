@@ -237,9 +237,10 @@ class Nav
     public static function get_sc_start(): array
     {
         return [
+            [Env::BASE_URL . "/schiricenter/sc_dashboard.php", "Schiri-Dashboard", "w3-green"],
+            [Env::BASE_URL . "/schiricenter/sc_pipeline.php", "Schiri-Pipeline", "w3-green"],
             [Env::BASE_URL . "/schiricenter/schiritest_erstellen.php", "Schiritest erstellen", "w3-secondary"],
             [Env::BASE_URL . "/schiricenter/sc_schiri_eintragen.php", "Schiristatus ändern", "w3-secondary"],
-            [Env::BASE_URL . "/schiricenter/sc_pipeline.php", "Schiri-Pipeline", "w3-green"],
             [Env::BASE_URL . "/schiricenter/schiritest_stats.php", "schiritest.xlsx", "w3-light-grey"],
             [Env::BASE_URL . "/schiricenter/sc_pw_aendern.php", "Passwort ändern", "w3-grey"],
             [Env::BASE_URL . "/schiricenter/sc_logout.php", "Logout", "w3-grey"],
