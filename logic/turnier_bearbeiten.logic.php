@@ -92,6 +92,17 @@ if (isset($_POST['change_turnier'])) {
         $phase = (!isset($_POST['phase']) || $_POST['phase'] === '') ? $turnier->getPhase() : $_POST['phase'];
         $turnier->setDatum($datum);
         $turnier->setDatumBis($datum_bis);
+
+        // Turnierart und -block (getrennte Auswahl)
+        if (isset($_POST['art'], $_POST['block'])) {
+            $turnier_art = (string) $_POST['art'];
+            $turnier_block = $_POST['block'] === '' ? null : (string) $_POST['block'];
+            $art_block_changed = $turnier_art !== $turnier->getArt() || $turnier_block !== $turnier->getBlock();
+            $turnier
+                ->setArt($turnier_art)
+                ->setBlock($turnier_block)
+                ->setBlockFixed($turnier_art === 'fixed' ? "Ja" : "Nein");
+        }
     }
 
     $plaetze_before = $turnier->getDetails()->getPlaetze();
@@ -121,6 +132,7 @@ if (isset($_POST['change_turnier'])) {
     if (
         TurnierValidator::onChange($turnier)
         && TurnierValidator::mayChangePlaetze($turnier, $plaetze_before)
+        && (empty($art_block_changed) || (new TurnierValidator($turnier))->hasValidBlock())
     ) {
         if ($turnier->isSetzPhase()) {
             TurnierService::setzListeAuffuellen($turnier);
