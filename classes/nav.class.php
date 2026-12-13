@@ -155,7 +155,6 @@ class Nav
             [Env::BASE_URL . "/ligacenter/lc_spielerstats.php", "spieler.xlsx", "w3-light-grey"],
             [Env::BASE_URL . "/ligacenter/lc_teamstats.php", "teams.xlsx", "w3-light-grey"],
             [Env::BASE_URL . "/ligacenter/lc_leihestats.php", "leihe.xlsx", "w3-light-grey"],
-            [Env::BASE_URL . "/schiricenter/schiritest_stats.php", "schiritest.xlsx", "w3-light-grey"],
         ];
     }
 
@@ -239,7 +238,7 @@ class Nav
     {
         return [
             [Env::BASE_URL . "/schiricenter/schiritest_erstellen.php", "Schiritest erstellen", "w3-secondary"],
-            [Env::BASE_URL . "/schiricenter/sc_schiri_eintragen.php", "Schiri eintragen", "w3-secondary"],
+            [Env::BASE_URL . "/schiricenter/sc_schiri_eintragen.php", "Schiristatus ändern", "w3-secondary"],
             [Env::BASE_URL . "/schiricenter/dashboard.php", "Schiri-Dashboard", "w3-green"],
             [Env::BASE_URL . "/schiricenter/schiritest_stats.php", "schiritest.xlsx", "w3-light-grey"],
             [Env::BASE_URL . "/schiricenter/sc_pw_aendern.php", "Passwort ändern", "w3-grey"],
