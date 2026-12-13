@@ -112,7 +112,6 @@ class SpielerRepository
             ->innerJoin('s.team', 't')
             ->andWhere('s.schiri > 0')
             ->andWhere('s.schiri < :saison')
-            ->andWhere('s.letzteSaison = :saison')
             ->andWhere("t.aktiv = 'Ja'")
             ->andWhere("t.ligateam = 'Ja'")
             ->groupBy('s.schiri')

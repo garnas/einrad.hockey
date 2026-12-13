@@ -58,7 +58,7 @@ include '../../templates/header.tmp.php'; ?>
         <?php endforeach; ?>
     </table>
 </div>
-<p class="w3-small w3-text-grey">Alle Spieler mit gültigem Schiristatus, auch ohne Meldung in der aktuellen Saison.</p>
+<p class="w3-small w3-text-grey">Alle Spieler mit gültigem Schiristatus in einem aktiven Ligateam.</p>
 
 <h3 class="w3-text-primary">Teams mit zwei oder mehr Schiris</h3>
 <div class="w3-responsive w3-card-4">
@@ -77,7 +77,7 @@ include '../../templates/header.tmp.php'; ?>
         <?php endforeach; ?>
     </table>
 </div>
-<p class="w3-small w3-text-grey">Aktive Ligateams, gezählt werden Spieler im Kader der aktuellen Saison.</p>
+<p class="w3-small w3-text-grey">Aktive Ligateams mit zwei oder mehr Schiris.</p>
 
 <h3 class="w3-text-primary">Abgelaufene Schirilizenzen</h3>
 <div class="w3-responsive w3-card-4">
@@ -96,6 +96,6 @@ include '../../templates/header.tmp.php'; ?>
         <?php endforeach; ?>
     </table>
 </div>
-<p class="w3-small w3-text-grey">Spieler mit abgelaufener Lizenz im Kader der aktuellen Saison eines aktiven Ligateams.</p>
+<p class="w3-small w3-text-grey">Spieler eines aktiven Ligateams mit abgelaufenen Schiristatus.</p>
 
 <?php include '../../templates/footer.tmp.php'; ?>
