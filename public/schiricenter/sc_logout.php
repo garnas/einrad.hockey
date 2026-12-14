@@ -1,4 +1,3 @@
-
 <?php
 
 use App\Ligaleitung\Service\LigaleitungService;
