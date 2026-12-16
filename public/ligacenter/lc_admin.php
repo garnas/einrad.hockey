@@ -47,7 +47,7 @@ if (isset($_POST['deaktivieren'])) {
     $team = TeamRepository::get()->findByName($teamname);
 
     if ($team && $team->isLigaTeam()) {
-        $team->setAktiv('Nein');
+        $team->setAktiv(false);
         TeamRepository::get()->speichern($team);
         Html::info("Das Team $teamname wurde deaktiviert.");
         Helper::reload("/ligacenter/lc_admin.php");
@@ -75,7 +75,7 @@ if (isset($_POST['reaktivieren'])) {
     $team = TeamRepository::get()->team($team_id);
 
     if ($team) {
-        $team->setAktiv('Ja');
+        $team->setAktiv(true);
         TeamRepository::get()->speichern($team);
         Html::info("Das Team " . $team->getName() . " wurde reaktiviert.");
         Helper::reload(path: "/ligacenter/lc_admin.php");

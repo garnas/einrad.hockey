@@ -21,7 +21,7 @@ if (isset($_POST['spieler_aendern'])) {
     $teamname = $_POST['teamname'];
     $letzte_saison = (int) $_POST['letzte_saison'];
     $schiri = $_POST['schiri'] === "" ? null : (int) $_POST['schiri'];
-    $junior = $_POST['junior'] ?? null;
+    $junior = isset($_POST['junior']);
     $team = TeamRepository::get()->findByName($teamname);
     if ($team === null) {
         Html::error("Team nicht gefunden.");
@@ -140,8 +140,8 @@ include '../../templates/header.tmp.php'; ?>
             <input class="w3-check"
                    type="checkbox"
                    id="junior"
-                   name="junior" <?php if ($spieler->getJunior() === "Ja") { ?> checked <?php } //endif?>
-                   value="Ja"
+                   name="junior" <?php if ($spieler->isJunior()) { ?> checked <?php } //endif?>
+                   value="1"
             >
             <label for="junior">
                 <span class="w3-text-primary w3-hover-text-secondary" style="cursor: pointer;">

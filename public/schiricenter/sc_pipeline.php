@@ -42,34 +42,12 @@ $getRowColor = static function ($result) {
     if ($result["schiri"] >= (Config::SAISON + 1)) {
         return "w3-green";
     }
-    if ($result["bestanden"] === "Ja") {
+    if ($result["bestanden"] !== null && (bool) $result["bestanden"]) {
         return "w3-yellow";
     }
     return "";
 };
 
-//$checkStatus = static function ($spieler, $results) {
-//    if ($spieler["schiri"] <= Config::SAISON) {
-//        return true;
-//    }
-//    foreach ($results as $result) {
-//        if (
-//            $result["spieler_id"] == $spieler["spieler_id"]
-//            && $result["bestanden"] == "Ja"
-//        ){
-//            return true;
-//        }
-//    }
-//    return false;
-//};
-//
-//foreach ($check as $spieler) {
-//    if (!$checkStatus($spieler, $results)){
-//        db::debug($spieler);
-//    }
-//}
-
-//DoctrineWrapper::dump(TurnierRepository::get());
 /////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////LAYOUT///////////////////////////////////
 /////////////////////////////////////////////////////////////////////////////
@@ -111,7 +89,11 @@ include '../../templates/header.tmp.php'; ?>
                         <?= $result["vorname"] . " " . $result["nachname"] ?> <br>
                         <span class="w3-small"><?= $result["spieler_email"] ?></span>
                     </td>
-                    <td><?= ($result["bestanden"] == "Ja") ? Html::icon("check_circle_outline") : $result["bestanden"] ?></td>
+                    <td><?= match (true) {
+                        $result["bestanden"] === null => "",
+                        (bool) $result["bestanden"] => Html::icon("check_circle_outline"),
+                        default => "Nein",
+                    } ?></td>
                     <td><?= ($result["schiri"] >= (Config::SAISON + 1)) ? Html::icon("check_circle_outline") : "" ?></td>
                     <td>
                         <?= $result["t_abgegeben"] ?><br>

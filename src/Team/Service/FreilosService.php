@@ -82,7 +82,7 @@ class FreilosService
 
         $anmeldung
             ->setListe('setzliste')
-            ->setFreilosGesetzt('Ja')
+            ->setFreilosGesetzt(true)
             ->setFreilosGesetztAm(new DateTime());
         $team->getNextFreilos()->setzen($turnier);
         $turnier->getListe()->add($anmeldung);

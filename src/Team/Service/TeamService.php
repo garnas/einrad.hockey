@@ -26,7 +26,7 @@ class TeamService
     public static function getPublicEmailsAsString(Team $team): string
     {
         $filter = static function (Kontakt $kontakt) {
-            return $kontakt->getPublic() === "Ja";
+            return $kontakt->isPublic();
         };
 
         $emails = $team->getEmails()->filter($filter)->toArray();

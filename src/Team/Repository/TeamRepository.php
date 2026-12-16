@@ -86,8 +86,8 @@ class TeamRepository
             ->andWhere('t.aktiv = :aktiv')
             ->andWhere('t.ligateam = :ligateam')
             ->orderBy('t.id', 'asc')
-            ->setParameter('aktiv', 'Ja')
-            ->setParameter('ligateam', 'Ja')
+            ->setParameter('aktiv', true)
+            ->setParameter('ligateam', true)
             ->getQuery()
             ->getSingleColumnResult();
     }
@@ -105,8 +105,8 @@ class TeamRepository
             ->andWhere('t.aktiv = :aktiv')
             ->andWhere('t.ligateam = :ligateam')
             ->orderBy('t.name', 'asc')
-            ->setParameter('aktiv', 'Ja')
-            ->setParameter('ligateam', 'Ja')
+            ->setParameter('aktiv', true)
+            ->setParameter('ligateam', true)
             ->getQuery()
             ->getResult();
     }
@@ -123,8 +123,8 @@ class TeamRepository
             ->andWhere('t.aktiv = :aktiv')
             ->andWhere('t.ligateam = :ligateam')
             ->orderBy('t.name', 'asc')
-            ->setParameter('aktiv', 'Nein')
-            ->setParameter('ligateam', 'Ja')
+            ->setParameter('aktiv', false)
+            ->setParameter('ligateam', true)
             ->getQuery()
             ->getResult();
     }
@@ -187,7 +187,7 @@ class TeamRepository
      */
     public function findByNameAndIsAktiv(string $name): ?Team
     {
-        return $this->team->findOneBy(['name' => $name, 'aktiv' => 'Ja']);
+        return $this->team->findOneBy(['name' => $name, 'aktiv' => true]);
     }
 
     public function deleteFoto(Team $team): void

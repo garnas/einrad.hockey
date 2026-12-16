@@ -30,7 +30,7 @@
         <input required type="time" <?php if (!TurnierFormService::isEditable('startzeit', $turnier)): ?> disabled <?php endif; ?> class="w3-input w3-border w3-border-primary" value="<?= $turnier_startzeit ?? '10:00' ?>" style="max-width: 320px" id="startzeit" name="startzeit">
     </p>
     <p>
-        <input <?php if (!TurnierFormService::isEditable('besprechung', $turnier)): ?> disabled <?php endif; ?> class="w3-check" type="checkbox" id="besprechung" name="besprechung" <?php if (($besprechung ?? '') == "Ja") {?>checked<?php } ?> value="Ja">
+        <input <?php if (!TurnierFormService::isEditable('besprechung', $turnier)): ?> disabled <?php endif; ?> class="w3-check" type="checkbox" id="besprechung" name="besprechung" <?php if ($besprechung ?? false) {?>checked<?php } ?> value="1">
         <label for="besprechung" class="w3-hover-text-secondary w3-text-primary" style="cursor: pointer">Gemeinsame Besprechung aller Teams 15 min vor Turnierbeginn</label>
     </p>
     <p><span class="w3-text-secondary">*</span>Pflichtfeld</p>

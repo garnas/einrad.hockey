@@ -50,7 +50,7 @@ use App\Turnier\Service\TurnierSnippets;
     <?php endforeach; ?>
     <form method="post">
         <p>
-            <input <?= $turnier_bericht->getKaderUeberprueft() == 'Ja' ? 'checked' : '' ?>
+            <input <?= $turnier_bericht->isKaderUeberprueft() ? 'checked' : '' ?>
                 class="w3-check"
                 value="kader_checked"
                 type="checkbox"

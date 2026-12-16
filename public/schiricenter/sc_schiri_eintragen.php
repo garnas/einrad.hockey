@@ -15,7 +15,7 @@ require_once '../../logic/la_spieler_waehlen.logic.php';
 // Formularauswertung Schiristatus ändern
 if (isset($spieler, $_POST['schiri_eintragen'])) {
     $schiri = ($_POST['schiri'] ?? '') === '' ? null : (int) $_POST['schiri'];
-    $junior = isset($_POST['junior']) ? "Ja" : null;
+    $junior = isset($_POST['junior']);
 
     $spieler
         ->setSchiri($schiri)
@@ -89,7 +89,7 @@ include '../../templates/header.tmp.php'; ?>
                    type="checkbox"
                    id="junior"
                    name="junior"
-                   value="Ja"
+                   value="1"
                 <?= $spieler->isJunior() ? 'checked' : '' ?>
             >
             <label class="w3-text-primary" for="junior" style="cursor: pointer;">

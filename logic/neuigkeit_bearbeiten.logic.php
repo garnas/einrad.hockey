@@ -61,7 +61,7 @@ if (isset($_POST['change_neuigkeit'])) {
     }
 
     // Bild
-    if ($_POST['delete_jpg'] === 'Ja' && !empty($neuigkeit->getLinkJpg())) {
+    if (($_POST['delete_jpg'] ?? '0') === '1' && !empty($neuigkeit->getLinkJpg())) {
         unlink($neuigkeit->getLinkJpg());
         Html::info("Bild wurde gelöscht.");
         if ($neuigkeit->getLinkJpg() === $target_file_jpg) {
@@ -70,7 +70,7 @@ if (isset($_POST['change_neuigkeit'])) {
     }
 
     // Dokument
-    if ($_POST['delete_pdf'] === 'Ja' && !empty($neuigkeit->getLinkPdf())) {
+    if (($_POST['delete_pdf'] ?? '0') === '1' && !empty($neuigkeit->getLinkPdf())) {
         unlink($neuigkeit->getLinkPdf());
         Html::info("PDF wurde gelöscht.");
         if ($neuigkeit->getLinkPdf() === $target_file_pdf) {

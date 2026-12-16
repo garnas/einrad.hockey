@@ -65,10 +65,10 @@ if ($team) {
 // -------------------------------------------------------------------------
 $team = (new Team())
     ->setName($teamName)
-    ->setLigateam('Ja')
-    ->setAktiv('Ja')
+    ->setLigateam(true)
+    ->setAktiv(true)
     ->setPasswort('nicht-eingeloggt')
-    ->setPasswortGeaendert('Ja');
+    ->setPasswortGeaendert(true);
 $team->setDetails(
     (new Teamdetails())
         ->setTeam($team)

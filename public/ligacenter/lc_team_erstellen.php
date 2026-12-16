@@ -17,7 +17,7 @@ if (isset($_POST["team_erstellen"])) {
     $teamname = $_POST["teamname"];
     $passwort = $_POST["passwort"];
     $email = $_POST["email"];
-    $mitFreilos = $_POST["mit_freilos"] ?? "Nein";
+    $mitFreilos = isset($_POST["mit_freilos"]);
 
     //Felder dürfen nicht leer sein
     if (empty($teamname) || empty($email) || empty($passwort)) {
@@ -41,16 +41,16 @@ if (isset($_POST["team_erstellen"])) {
     if (!$error) {
         $team = (new Team())
             ->setName($teamname)
-            ->setLigateam("Ja")
+            ->setLigateam(true)
             ->setPasswort($passwort);
         $kontakt = (new Kontakt())
             ->setTeam($team)
             ->setEmail($email)
-            ->setPublic("Nein")
-            ->setGetInfoMail("Nein");
+            ->setPublic(false)
+            ->setGetInfoMail(false);
         $team->addEmail($kontakt);
         $team->setDetails((new Teamdetails())->setTeam($team));
-        if ($mitFreilos === "Ja") {
+        if ($mitFreilos) {
             $team->addFreilos(grund: Freilosgrund::NEUES_LIGATEAM);
         }
         TeamRepository::get()->speichern($team);
@@ -81,7 +81,7 @@ include "../../templates/header.tmp.php";
                 <input required class="w3-input w3-border w3-border-primary" type="email" id="email" value="<?= $_POST["email"] ?? "" ?>" name="email">
             </p>
             <p>
-                <input class="w3-check" type="checkbox" id="mit_freilos" name="mit_freilos" checked value="Ja">
+                <input class="w3-check" type="checkbox" id="mit_freilos" name="mit_freilos" checked value="1">
                 <label for="mit_freilos" class="w3-hover-text-secondary w3-text-primary" style="cursor: pointer">Das neue Team soll direkt ein Freilos erhalten</label>
             </p>
             <p>

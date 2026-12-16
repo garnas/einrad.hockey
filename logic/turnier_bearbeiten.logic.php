@@ -18,7 +18,7 @@ $turnier_datum_bis = $turnier->getDatumBis();
 $turnier_datum_bis = $turnier_datum_bis ? $turnier_datum_bis->format("Y-m-d") : "";
 
 $turnier_startzeit = $turnier->getDetails()->getStartzeit()->format("H:i");
-$besprechung = $turnier->getDetails()->getBesprechung();
+$besprechung = $turnier->getDetails()->hasBesprechung();
 
 $turnier_block = $turnier->getBlock();
 $turnier_art = $turnier->getArt();
@@ -77,11 +77,7 @@ if (isset($_POST['change_turnier'])) {
     $sofort_oeffnen_hoch = ($sofort_oeffnen === 'higher');
 
     // Besprechung
-    if (($_POST['besprechung'] ?? '') === 'Ja') {
-        $besprechung = 'Ja';
-    } else {
-        $besprechung = 'Nein';
-    }
+    $besprechung = ($_POST['besprechung'] ?? '') === '1';
 
     // Änderungen ausschließlich durch den LA
     if (Helper::$ligacenter) {
@@ -101,7 +97,7 @@ if (isset($_POST['change_turnier'])) {
             $turnier
                 ->setArt($turnier_art)
                 ->setBlock($turnier_block)
-                ->setBlockFixed($turnier_art === 'fixed' ? "Ja" : "Nein");
+                ->setBlockFixed($turnier_art === 'fixed');
         }
     }
 

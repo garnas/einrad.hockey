@@ -11,9 +11,4 @@ class TurnierberichtValidator
         $team = TeamRepository::get()->findByName($teamname);
         return (bool) $team?->isLigaTeam();
     }
-
-    public static function validKaderCheck(string $check): bool
-    {
-        return in_array($check, ['Ja', 'Nein']);
-    }
 }

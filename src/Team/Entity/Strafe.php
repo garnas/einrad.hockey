@@ -14,8 +14,8 @@ class Strafe
     #[ORM\Column(name: "strafe_id", type: "integer", nullable: false)]
     private int $strafeId;
 
-    #[ORM\Column(name: "verwarnung", type: "string", length: 255, nullable: false)]
-    private string $verwarnung;
+    #[ORM\Column(name: "verwarnung", type: "boolean", nullable: false)]
+    private bool $verwarnung;
 
     #[ORM\Column(name: "grund", type: "string", length: 255, nullable: false)]
     private string $grund;
@@ -52,32 +52,17 @@ class Strafe
         return $this;
     }
 
-    /**
-     * @return string|null
-     */
-    public function getVerwarnung(): ?string
+    public function isVerwarnung(): bool
     {
         return $this->verwarnung;
     }
 
-    /**
-     * @return string|null
-     */
-    public function isVerwarnung(): ?string
+    public function isStrafe(): bool
     {
-        return $this->verwarnung == "Ja";
+        return !$this->verwarnung;
     }
 
-    public function isStrafe(): ?string
-    {
-        return $this->verwarnung == "Nein";
-    }
-
-    /**
-     * @param string|null $verwarnung
-     * @return Strafe
-     */
-    public function setVerwarnung(?string $verwarnung): self
+    public function setVerwarnung(bool $verwarnung): self
     {
         $this->verwarnung = $verwarnung;
         return $this;

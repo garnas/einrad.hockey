@@ -56,8 +56,8 @@ class Turnieranmeldung
     #[ORM\Column(name: "position_warteliste", type: "integer", nullable: true)]
     private ?int $positionWarteliste;
 
-    #[ORM\Column(name: "freilos_gesetzt", type: "string", length: 0, nullable: false, options: ["default" => "Nein"])]
-    private string $freilosGesetzt = 'Nein';
+    #[ORM\Column(name: "freilos_gesetzt", type: "boolean", nullable: false, options: ["default" => false])]
+    private bool $freilosGesetzt = false;
 
     #[ORM\JoinColumn(name: "turnier_id", referencedColumnName: "turnier_id")]
     #[ORM\ManyToOne(targetEntity: Turnier::class, inversedBy: "liste")]
@@ -112,17 +112,12 @@ class Turnieranmeldung
         return $this;
     }
 
-    public function getFreilosGesetzt(): ?string
+    public function hasFreilosGesetzt(): bool
     {
         return $this->freilosGesetzt;
     }
 
-    public function hasFreilosGesetzt(): bool
-    {
-        return $this->freilosGesetzt === 'Ja';
-    }
-
-    public function setFreilosGesetzt(string $freilosGesetzt): self
+    public function setFreilosGesetzt(bool $freilosGesetzt): self
     {
         $this->freilosGesetzt = $freilosGesetzt;
         return $this;

@@ -51,7 +51,7 @@
         </a>
     </div>
 
-    <?php if ($teamEntity->getTerminplaner() === 'Ja') { ?>
+    <?php if ($teamEntity->isTerminplaner()) { ?>
         <div class="w3-card-4 w3-panel">
             Für Dein Team wurde mit der Emailadresse bereits eine Gruppe angelegt.
             <br>

@@ -12,7 +12,7 @@ if (!isset($_SESSION['logins']['team'])) {
 
 $teamEntity = TeamRepository::get()->team($_SESSION['logins']['team']['id']);
 
-if (!Helper::$teamcenter_no_redirect && $teamEntity->getPasswortGeaendert() === 'Nein') {
+if (!Helper::$teamcenter_no_redirect && !$teamEntity->isPasswortGeaendert()) {
     Html::info("Bitte ändere zuerst das von uns vergebene Passwort.");
     header('Location: tc_pw_aendern.php');
     die();

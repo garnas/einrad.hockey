@@ -8,7 +8,7 @@ CREATE TABLE schiri_ergebnis (
     `gestellte_fragen`    VARCHAR(500) NULL,
     `gesetzte_antworten`  VARCHAR(500) NULL,
     `test_level`          ENUM('J','B','F') NULL,
-    `bestanden`           ENUM('Ja','Nein') NULL,
+    `bestanden`           TINYINT(1) NULL,
     `kommentar`           VARCHAR(500) NULL,
     `t_erstellt`          DATETIME NULL,
     `t_gestartet`         DATETIME NULL,

@@ -99,8 +99,8 @@ test.describe('Teamcenter Teamdaten (tc_teamdaten_aendern.php)', () => {
 
         await expect(page.getByText('Teamdaten wurden gespeichert.')).toBeVisible();
         const zeileNachher = page.getByRole('row', { name: new RegExp(TEAMDATEN_EMAIL_PERSISTENT) });
-        await expect(zeileNachher.locator('select').nth(0)).toHaveValue('Nein');
-        await expect(zeileNachher.locator('select').nth(1)).toHaveValue('Nein');
+        await expect(zeileNachher.locator('select').nth(0)).toHaveValue('0');
+        await expect(zeileNachher.locator('select').nth(1)).toHaveValue('0');
     });
 
     test('eine E-Mail-Adresse kann gelöscht werden, solange mindestens eine weitere bestehen bleibt', async ({ page }) => {

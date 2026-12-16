@@ -58,17 +58,10 @@ if (isset($_POST['create_turnier'])) {
         [$art, $block] = explode("_", $turnier_art_block);
     }
 
-    $fixed = "Nein";
-    if ($art === 'fixed') {
-        $fixed = "Ja";
-    }
+    $fixed = $art === 'fixed';
 
     // Besprechung
-    if (($_POST['besprechung'] ?? '') === 'Ja') {
-        $besprechung = 'Ja';
-    } else {
-        $besprechung = 'Nein';
-    }
+    $besprechung = ($_POST['besprechung'] ?? '') === '1';
 
     // Turnier erstellen
     $turnier = new Turnier();

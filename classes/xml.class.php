@@ -104,7 +104,7 @@ class xml
             $xml_child->addChild('plaetze', e($turnier->getDetails()->getPlaetze()));
             $xml_child->addChild('format', e($turnier->getDetails()->getFormat()));
             $xml_child->addChild('startzeit', e($turnier->getDetails()->getStartzeit()->format('H:i')));
-            $xml_child->addChild('besprechung', e($turnier->getDetails()->getBesprechung()));
+            $xml_child->addChild('besprechung', e($turnier->getDetails()->hasBesprechung() ? 'Ja' : 'Nein'));
             $xml_child->addChild('hinweis', e($turnier->getDetails()->getHinweis()));
             $xml_child->addChild('organisator', e($turnier->getDetails()->getOrganisator()));
             $xml_child->addChild('handy', e($turnier->getDetails()->getHandy()));
@@ -134,10 +134,10 @@ class xml
                 'team_id' => $team_id,
                 'liste' => $anmeldung->getListe(),
                 'position_warteliste' => $anmeldung->getPositionWarteliste(),
-                'freilos_gesetzt' => $anmeldung->getFreilosGesetzt(),
+                'freilos_gesetzt' => $anmeldung->hasFreilosGesetzt() ? 'Ja' : 'Nein',
                 'freilos_gesetzt_am' => $anmeldung->getFreilosGesetztAm()?->format('Y-m-d H:i:s'),
                 'teamname' => $anmeldung->getTeam()->getName(),
-                'ligateam' => $anmeldung->getTeam()->getLigateam(),
+                'ligateam' => $anmeldung->getTeam()->isLigaTeam() ? 'Ja' : 'Nein',
                 'tblock' => TabelleService::getTeamBlock($team_id, $spieltag),
                 'wertigkeit' => TabelleService::getTeamWertigkeit($team_id, $spieltag),
             ]);

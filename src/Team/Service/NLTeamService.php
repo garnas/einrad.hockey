@@ -19,7 +19,7 @@ class NLTeamService
     public static function create(string $name): Team
     {
         $nlTeam = new Team();
-        $nlTeam->setName($name . '*')->setLigateam("Nein");
+        $nlTeam->setName($name . '*')->setLigateam(false);
         DoctrineWrapper::manager()->persist($nlTeam);
         return $nlTeam;
     }

@@ -27,10 +27,10 @@ if ($existingTeam) {
 
 $team = (new Team())
     ->setName($teamName)
-    ->setLigateam('Ja')
-    ->setAktiv('Ja')
+    ->setLigateam(true)
+    ->setAktiv(true)
     ->setPasswort('nicht-eingeloggt')
-    ->setPasswortGeaendert('Ja');
+    ->setPasswortGeaendert(true);
 $team->setDetails((new Teamdetails())->setTeam($team)->setLigavertreter('Playwright Bot'));
 TeamRepository::get()->speichern($team);
 
@@ -49,7 +49,7 @@ foreach ($spielerDaten as $nachname => [$spielerTeam, $schiri]) {
         ->setGeschlecht('d')
         ->setTeam($spielerTeam)
         ->setSchiri($schiri)
-        ->setJunior(null)
+        ->setJunior(false)
         ->setTimestamp(new DateTime())
         ->setLetzteSaison(Config::SAISON));
 }

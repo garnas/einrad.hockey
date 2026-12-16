@@ -26,8 +26,8 @@ class Turnierbericht
     #[ORM\Column(name: "bericht", type: "string", length: 1900, nullable: false)]
     private string $bericht = '';
 
-    #[ORM\Column(name: "kader_ueberprueft", type: "string", length: 10, nullable: false)]
-    private string $kaderUeberprueft = 'Nein';
+    #[ORM\Column(name: "kader_ueberprueft", type: "boolean", nullable: false, options: ["default" => false])]
+    private bool $kaderUeberprueft = false;
 
     public function __construct(Turnier $turnier)
     {
@@ -51,12 +51,12 @@ class Turnierbericht
         return $this;
     }
 
-    public function getKaderUeberprueft(): string
+    public function isKaderUeberprueft(): bool
     {
         return $this->kaderUeberprueft;
     }
 
-    public function setKaderUeberprueft(string $kaderUeberprueft): self
+    public function setKaderUeberprueft(bool $kaderUeberprueft): self
     {
         $this->kaderUeberprueft = $kaderUeberprueft;
 

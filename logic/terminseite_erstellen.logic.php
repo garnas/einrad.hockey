@@ -3,7 +3,7 @@
 use App\Team\Repository\TeamRepository;
 
 // Formularauswertung
-if (isset($_POST['create_team']) && $teamEntity->getTerminplaner() !== 'Ja') {
+if (isset($_POST['create_team']) && !$teamEntity->isTerminplaner()) {
     $error = false;
     // Validierung alle Eingaben gemacht
     if ($_POST['gruppenname'] == false) {
@@ -32,7 +32,7 @@ if (isset($_POST['create_team']) && $teamEntity->getTerminplaner() !== 'Ja') {
         Html::error("Es ist ein Fehler aufgetreten. Gruppe wurde nicht erstellt.");
     } else {
         Html::info("Du hast eine Email mit weiteren Instruktionen erhalten.");
-        $teamEntity->setTerminplaner('Ja');
+        $teamEntity->setTerminplaner(true);
         TeamRepository::get()->speichern($teamEntity);
         Helper::reload();
     }

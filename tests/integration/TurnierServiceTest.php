@@ -10,7 +10,7 @@ use PHPUnit\Framework\TestCase;
 
 class TurnierServiceTest extends TestCase
 {
-    protected function provideTeamForLogin($teamname, $ligateam, $aktiv, $password)
+    protected function provideTeamForLogin(string $teamname, bool $ligateam, bool $aktiv, string $password)
     {
         $team = TeamRepository::get()->findByName($teamname);
         if ($team) {
@@ -41,7 +41,7 @@ class TurnierServiceTest extends TestCase
     public function testLoginNichtligateam(): void
     {
         unset($_SESSION);
-        self::provideTeamForLogin(teamname: "Int-Test", ligateam: "Nein", aktiv: "Ja", password: "test");
+        self::provideTeamForLogin(teamname: "Int-Test", ligateam: false, aktiv: true, password: "test");
         $isSuccess = TeamService::login("Int-Test", "test");
         $this->assertFalse($isSuccess);
         $this->assertEquals(expected: "Falscher Loginname", actual: $_SESSION["messages"][0]["text"]);
@@ -50,7 +50,7 @@ class TurnierServiceTest extends TestCase
     public function testLoginInaktivesLigateam(): void
     {
         unset($_SESSION);
-        self::provideTeamForLogin(teamname: "Int-Test", ligateam: "Ja", aktiv: "Nein", password: "0!\"\\§$%&/()=*'-.,--//?");
+        self::provideTeamForLogin(teamname: "Int-Test", ligateam: true, aktiv: false, password: "0!\"\\§$%&/()=*'-.,--//?");
         $isSuccess = TeamService::login("Int-Test", "0!\"\\§$%&/()=*'-.,--//?");
         $this->assertFalse($isSuccess);
     }
@@ -58,7 +58,7 @@ class TurnierServiceTest extends TestCase
     public function testLoginLigateamSuccess(): void
     {
         unset($_SESSION);
-        self::provideTeamForLogin(teamname: "Int-Test", ligateam: "Ja", aktiv: "Ja", password: "0!\"\\§$%&/()=*'-.,--//?");
+        self::provideTeamForLogin(teamname: "Int-Test", ligateam: true, aktiv: true, password: "0!\"\\§$%&/()=*'-.,--//?");
         $isSuccess = TeamService::login("Int-Test", "0!\"\\§$%&/()=*'-.,--//?");
         $this->assertTrue($isSuccess);
     }
@@ -66,7 +66,7 @@ class TurnierServiceTest extends TestCase
     public function testLoginLigateamFail(): void
     {
         unset($_SESSION);
-        self::provideTeamForLogin(teamname: "Int-Test", ligateam: "Ja", aktiv: "Ja", password: "0!\"\\§$%&/()=*'-.,--//?");
+        self::provideTeamForLogin(teamname: "Int-Test", ligateam: true, aktiv: true, password: "0!\"\\§$%&/()=*'-.,--//?");
         $isSuccess = TeamService::login("Int-Test", "falsches-pw");
         $this->assertFalse($isSuccess);
     }
