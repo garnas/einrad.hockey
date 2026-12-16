@@ -70,7 +70,7 @@ class LigaKarte
                 ON plz.PLZ = teams_details.plz
                 INNER JOIN teams_liga 
                 ON teams_details.team_id  = teams_liga.team_id
-                WHERE teams_liga.aktiv = 'Ja'
+                WHERE teams_liga.aktiv =  1
                 ORDER BY teams_liga.teamname
                 ";
         return db::$db->query($sql)->esc()->fetch();

@@ -375,12 +375,8 @@ class SchiriTest
         $zeitstempel = date('Y-m-d H:i:s'); # heutiges Datum + Uhrzeit
         $antworten = json_encode($abgabe); #qqq Formattierung verbessern
 
-        if ($richtig < self::lev_infos[$test_level]['richtig_min']) {
-            $bestanden = 'Nein';
-        } else {
-            $bestanden = 'Ja';
-        }
-        Helper::log(Config::LOG_SCHIRI_PRUEFUNG, $pruefling_id . ": Bestanden -> " . $bestanden);
+        $bestanden = $richtig >= self::lev_infos[$test_level]['richtig_min'];
+        Helper::log(Config::LOG_SCHIRI_PRUEFUNG, $pruefling_id . ": Bestanden -> " . ($bestanden ? 'Ja' : 'Nein'));
 
         $sql = "
             UPDATE schiri_ergebnis 
@@ -389,7 +385,7 @@ class SchiriTest
                 bestanden = ?
             WHERE md5sum = ?
             ";
-        $params = [$zeitstempel, $antworten, $bestanden, $_GET['md5sum']];
+        $params = [$zeitstempel, $antworten, (int) $bestanden, $_GET['md5sum']];
 
         db::$db->query($sql, $params)->log();
 

@@ -127,15 +127,7 @@ if ($allow_edit) {
 
     // Kadercheck hinzufügen
     if (isset($_POST['set_kader_check'])) {
-        $kader_check = $_POST['kader_check'] ?? false;
-        $kader_check = $kader_check ? 'Ja' : 'Nein';
-
-        if (!TurnierberichtValidator::validKaderCheck($kader_check)) {
-            Html::error("Der Kader-Check konnte nicht aktualisiert werden.");
-            Helper::reload(get: "?turnier_id=" . $turnier->id());
-        }
-
-        $turnier_bericht->setKaderUeberprueft($kader_check);
+        $turnier_bericht->setKaderUeberprueft(!empty($_POST['kader_check']));
         TurnierberichtRepository::get()->speichern($turnier_bericht);
         Html::info("Turnierbericht wurde aktualisiert");
         Helper::reload(get: "?turnier_id=" . $turnier->id());

@@ -33,7 +33,7 @@ class Archiv_Tabelle
                 INNER JOIN turniere_liga tl ON tl.turnier_id = te.turnier_id
                 INNER JOIN teams_liga teams ON teams.team_id = te.team_id
                 INNER JOIN turniere_details td ON td.turnier_id = te.turnier_id
-                WHERE teams.ligateam = 'Ja'
+                WHERE teams.ligateam =  1
                 AND tl.art != 'final' 
                 AND (tl.saison = ?) 
                 AND (tl.spieltag <= ?)

@@ -65,7 +65,7 @@ class Team
     public function getEmailsByAutoInfo(): Collection
     {
         $filter = static function (Kontakt $f) {
-            return $f->getGetInfoMail() == "Ja";
+            return $f->isGetInfoMail();
         };
         return $this->emails->filter($filter);
     }
@@ -112,20 +112,20 @@ class Team
         return $this;
     }
 
-    #[ORM\Column(name: "ligateam", type: "string", length: 0, nullable: false, options: ["default" => "Ja"])]
-    private string $ligateam = 'Ja';
+    #[ORM\Column(name: "ligateam", type: "boolean", nullable: false, options: ["default" => true])]
+    private bool $ligateam = true;
 
-    #[ORM\Column(name: "terminplaner", type: "string", length: 0, nullable: false, options: ["default" => "Nein"])]
-    private string $terminplaner = 'Nein';
+    #[ORM\Column(name: "terminplaner", type: "boolean", nullable: false, options: ["default" => false])]
+    private bool $terminplaner = false;
 
     #[ORM\Column(name: "passwort", type: "string", length: 255, nullable: true)]
     private ?string $passwort;
 
-    #[ORM\Column(name: "passwort_geaendert", type: "string", length: 0, nullable: false, options: ["default" => "Nein"])]
-    private string $passwortGeaendert = 'Nein';
+    #[ORM\Column(name: "passwort_geaendert", type: "boolean", nullable: false, options: ["default" => false])]
+    private bool $passwortGeaendert = false;
 
-    #[ORM\Column(name: "aktiv", type: "string", length: 0, nullable: false, options: ["default" => "Ja"])]
-    private string $aktiv = 'Ja';
+    #[ORM\Column(name: "aktiv", type: "boolean", nullable: false, options: ["default" => true])]
+    private bool $aktiv = true;
 
     #[ORM\JoinColumn(name: "team_id", referencedColumnName: "team_id")]
     #[ORM\OneToMany(targetEntity: Spieler::class, mappedBy: "team", cascade: ["all"])]
@@ -197,24 +197,19 @@ class Team
         return $this;
     }
 
-    public function getLigateam(): ?string
-    {
-        return $this->ligateam;
-    }
-
-    public function setLigateam(string $ligateam): self
+    public function setLigateam(bool $ligateam): self
     {
         $this->ligateam = $ligateam;
 
         return $this;
     }
 
-    public function getTerminplaner(): ?string
+    public function isTerminplaner(): bool
     {
         return $this->terminplaner;
     }
 
-    public function setTerminplaner(string $terminplaner): self
+    public function setTerminplaner(bool $terminplaner): self
     {
         $this->terminplaner = $terminplaner;
 
@@ -234,31 +229,25 @@ class Team
         }
 
         // Befindet sich das Team im Teamcenter ihr Passwort geändert?
-        $pw_geaendert = (Helper::$teamcenter) ? 'Ja' : 'Nein';
-        $this->setPasswortGeaendert($pw_geaendert);
+        $this->setPasswortGeaendert(Helper::$teamcenter);
         $this->passwort = $passwort_hash;
 
         return $this;
     }
 
-    public function getPasswortGeaendert(): ?string
+    public function isPasswortGeaendert(): bool
     {
         return $this->passwortGeaendert;
     }
 
-    public function setPasswortGeaendert(string $passwortGeaendert): self
+    public function setPasswortGeaendert(bool $passwortGeaendert): self
     {
         $this->passwortGeaendert = $passwortGeaendert;
 
         return $this;
     }
 
-    public function getAktiv(): ?string
-    {
-        return $this->aktiv;
-    }
-
-    public function setAktiv(string $aktiv): self
+    public function setAktiv(bool $aktiv): self
     {
         $this->aktiv = $aktiv;
 
@@ -275,12 +264,12 @@ class Team
 
     public function isLigaTeam(): bool
     {
-        return $this->ligateam === 'Ja';
+        return $this->ligateam;
     }
 
     public function isAktiv(): bool
     {
-        return $this->aktiv === 'Ja';
+        return $this->aktiv;
     }
 
     public function addFreilos(

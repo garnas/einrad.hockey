@@ -25,11 +25,11 @@ INSERT INTO ligaleitung(funktion, login, passwort, spieler_id, email) VALUES ('t
 
 -- Turniere
 UPDATE turniere_details SET organisator='Vorname Nachname', handy='1234 56789', hinweis='Beispieltext';
-UPDATE turniere_berichte SET bericht='Lorem Ipsum', kader_ueberprueft='Nein';
+UPDATE turniere_berichte SET bericht='Lorem Ipsum', kader_ueberprueft=0;
 
 -- Teams
 UPDATE teams_liga SET passwort='$2y$10$PCOkOZQw6wut4uRCQyLWgup7nFn6Gv0zbqJ8ZhEds7wZ753Ba7wd6', freilose='1', zweites_freilos = NULL;
-UPDATE teams_liga SET passwort_geaendert='Ja' WHERE aktiv = 'Ja';
+UPDATE teams_liga SET passwort_geaendert=1 WHERE aktiv = 1;
 UPDATE teams_details SET ligavertreter='Vorname Nachname', homepage='https://test.einrad.hockey', teamfoto=NULL;
 UPDATE teams_kontakt SET email='test@einrad.hockey';
 

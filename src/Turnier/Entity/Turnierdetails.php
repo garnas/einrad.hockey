@@ -53,8 +53,8 @@ class Turnierdetails
     #[ORM\Column(name: "startzeit", type: "time", nullable: true)]
     private ?DateTime $startzeit;
 
-    #[ORM\Column(name: "besprechung", type: "string", length: 0, nullable: true)]
-    private ?string $besprechung;
+    #[ORM\Column(name: "besprechung", type: "boolean", nullable: false, options: ["default" => false])]
+    private bool $besprechung = false;
 
     #[ORM\Column(name: "hinweis", type: "string", length: 1700, nullable: true)]
     private ?string $hinweis;
@@ -164,14 +164,14 @@ class Turnierdetails
         return $this;
     }
 
-    public function getBesprechung(): ?string
+    public function hasBesprechung(): bool
     {
         return $this->besprechung;
     }
 
-    public function setBesprechung(?string $besprechung): self
+    public function setBesprechung(bool $besprechung): self
     {
-        $this->turnier->getLogService()->autoLog("Besprechung", $this->besprechung ?? null, $besprechung);
+        $this->turnier->getLogService()->autoLog("Besprechung", $this->besprechung, $besprechung);
         $this->besprechung = $besprechung;
         return $this;
     }

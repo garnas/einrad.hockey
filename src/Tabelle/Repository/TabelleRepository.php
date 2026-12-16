@@ -112,7 +112,7 @@ class TabelleRepository
                     INNER JOIN turniere_liga tl ON tl.turnier_id = te.turnier_id
                     INNER JOIN teams_liga teams ON teams.team_id = te.team_id
                     INNER JOIN turniere_details td ON td.turnier_id = te.turnier_id
-                    WHERE teams.ligateam = 'Ja'
+                    WHERE teams.ligateam =  1
                       AND tl.art != 'final'
                       AND (tl.saison = ?)
                       AND (tl.spieltag <= ?)
@@ -170,8 +170,8 @@ class TabelleRepository
                 INNER JOIN turniere_liga tl ON tl.turnier_id = te.turnier_id
                 INNER JOIN teams_liga teams ON teams.team_id = te.team_id
                 INNER JOIN turniere_details td ON td.turnier_id = te.turnier_id
-                WHERE teams.ligateam = 'Ja'
-                AND teams.aktiv = 'Ja'
+                WHERE teams.ligateam =  1
+                AND teams.aktiv =  1
                 AND tl.art != 'final'
                 AND ((tl.spieltag <= ? AND tl.saison = ?) OR tl.saison = ? - 1 $ausnahme)
                 AND not te.saison_uebernahme_verhindern

@@ -20,8 +20,8 @@ class StrafeTest extends TestCase
         }
         $team = (new Team())
             ->setName("ABC Testteam")
-            ->setLigateam("Ja")
-            ->setAktiv("Ja");
+            ->setLigateam(true)
+            ->setAktiv(true);
         $team->setDetails(
             (new Teamdetails())
                 ->setTeam($team),
@@ -39,7 +39,7 @@ class StrafeTest extends TestCase
             ->setTeam($team)
             ->setGrund("ABC Grund")
             ->setProzentsatz("")
-            ->setVerwarnung('Ja')
+            ->setVerwarnung(true)
             ->setSaison(Config::SAISON);
         $team->getStrafen()->add($strafe);
         TeamRepository::get()->speichern($team);
@@ -59,7 +59,7 @@ class StrafeTest extends TestCase
             ->setTeam($team)
             ->setGrund("ABC Grund")
             ->setProzentsatz("2")
-            ->setVerwarnung('Ja')
+            ->setVerwarnung(true)
             ->setSaison(Config::SAISON)
             ->setTurnier($turnier);
         $team->getStrafen()->add($strafe);

@@ -36,7 +36,7 @@ class Kontakt
                 FROM teams_kontakt
                 INNER JOIN teams_liga
                 ON teams_liga.team_id = teams_kontakt.team_id 
-                WHERE teams_liga.aktiv = 'Ja'
+                WHERE teams_liga.aktiv =  1
                 ";
         return db::$db->query($sql)->esc()->list('email');
     }
@@ -56,7 +56,7 @@ class Kontakt
                 ON teams_liga.team_id = teams_kontakt.team_id
                 INNER JOIN turniere_liste
                 ON turniere_liste.team_id = teams_kontakt.team_id
-                WHERE teams_liga.aktiv = 'Ja' 
+                WHERE teams_liga.aktiv =  1 
                 AND turniere_liste.turnier_id = ?
                 ";
 
@@ -76,17 +76,17 @@ class Kontakt
     /**
      * Erstellt einen neuen Teamkontakteintrag in der Datenbank
      * @param string $email
-     * @param string $public
-     * @param string $infomail
+     * @param bool $public
+     * @param bool $infomail
      */
-    public function set_email(string $email, string $public, string $infomail): void
+    public function set_email(string $email, bool $public, bool $infomail): void
     {
         $email = strtolower($email);
         $sql = "
                 INSERT INTO teams_kontakt (team_id, email, public, get_info_mail) 
                 VALUES ($this->team_id, ?, ?, ?)
                 ";
-        db::$db->query($sql, [$email, $public, $infomail])->log();
+        db::$db->query($sql, [$email, (int) $public, (int) $infomail])->log();
     }
 
     /**
@@ -100,8 +100,8 @@ class Kontakt
     {
         $and_clause = match ($scope) {
             '' => '',
-            'public' => "AND public = 'Ja'",
-            'info' => "AND get_info_mail = 'Ja'",
+            'public' => "AND public = 1",
+            'info' => "AND get_info_mail = 1",
         };
         $sql = "
                 SELECT email
@@ -134,7 +134,7 @@ class Kontakt
      * @param $teams_kontakt_id
      * @param $value
      */
-    public function set_public(int $teams_kontakt_id, string $value): void
+    public function set_public(int $teams_kontakt_id, bool $value): void
     {
         $sql = "
                 UPDATE teams_kontakt 
@@ -142,7 +142,7 @@ class Kontakt
                 WHERE teams_kontakt_id = ?
                 AND team_id = $this->team_id
                 ";
-        db::$db->query($sql, [$value, $teams_kontakt_id])->log();
+        db::$db->query($sql, [(int) $value, $teams_kontakt_id])->log();
 
     }
 
@@ -152,7 +152,7 @@ class Kontakt
      * @param $teams_kontakt_id
      * @param $value
      */
-    public function set_info(int $teams_kontakt_id, string $value): void
+    public function set_info(int $teams_kontakt_id, bool $value): void
     {
         $sql = "
                 UPDATE teams_kontakt 
@@ -160,7 +160,7 @@ class Kontakt
                 WHERE teams_kontakt_id = ?
                 AND team_id = $this->team_id
                 ";
-        db::$db->query($sql, [$value, $teams_kontakt_id])->log();
+        db::$db->query($sql, [(int) $value, $teams_kontakt_id])->log();
     }
 
     /**

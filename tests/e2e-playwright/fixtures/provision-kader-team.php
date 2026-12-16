@@ -39,10 +39,10 @@ foreach ([$teamName, $geberTeamName] as $existingTeamName) {
 
 $team = (new Team())
     ->setName($teamName)
-    ->setLigateam('Ja')
-    ->setAktiv('Ja')
+    ->setLigateam(true)
+    ->setAktiv(true)
     ->setPasswort($teamPasswort)
-    ->setPasswortGeaendert('Ja'); // Sonst Redirect zu tc_pw_aendern.php
+    ->setPasswortGeaendert(true); // Sonst Redirect zu tc_pw_aendern.php
 $team->setDetails(
     (new Teamdetails())
         ->setTeam($team)
@@ -53,10 +53,10 @@ TeamRepository::get()->speichern($team);
 
 $geberTeam = (new Team())
     ->setName($geberTeamName)
-    ->setLigateam('Ja')
-    ->setAktiv('Ja')
+    ->setLigateam(true)
+    ->setAktiv(true)
     ->setPasswort('nicht-eingeloggt')
-    ->setPasswortGeaendert('Ja');
+    ->setPasswortGeaendert(true);
 $geberTeam->setDetails(
     (new Teamdetails())
         ->setTeam($geberTeam)

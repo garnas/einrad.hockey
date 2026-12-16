@@ -191,10 +191,10 @@
                                 class='w3-select w3-border w3-centered w3-border-primary'
                                 name='public<?= $email['teams_kontakt_id'] ?>'
                         >
-                            <option value='Ja'>
+                            <option value='1'>
                                 Ja
                             </option>
-                            <option value='Nein' <?= ($email['public'] === 'Nein') ? 'selected' : '' ?> >
+                            <option value='0' <?= !$email['public'] ? 'selected' : '' ?> >
                                 Nein
                             </option>
                         </select>
@@ -204,10 +204,10 @@
                                 class='w3-select w3-border w3-border-primary'
                                 name='info<?= $email['teams_kontakt_id'] ?>'
                         >
-                            <option value='Ja'>
+                            <option value='1'>
                                 Ja
                             </option>
-                            <option value='Nein' <?= ($email['get_info_mail'] === 'Nein') ? 'selected' : '' ?> >
+                            <option value='0' <?= !$email['get_info_mail'] ? 'selected' : '' ?> >
                                 Nein
                             </option>
                         </select>
@@ -216,8 +216,8 @@
                         <select style='max-width: 100px'
                                 class=' w3-select w3-border w3-border-primary'
                                 name='delete<?= $email['teams_kontakt_id'] ?>'>
-                            <option value='Ja'>Ja</option>
-                            <option value='Nein' selected>Nein</option>
+                            <option value='1'>Ja</option>
+                            <option value='0' selected>Nein</option>
                         </select>
                     </td>
                 </tr>
@@ -251,8 +251,8 @@
                     id='public'
                     name='public'
             >
-                <option value='Ja' selected>Ja</option>
-                <option value='Nein'>Nein</option>
+                <option value='1' selected>Ja</option>
+                <option value='0'>Nein</option>
             </select>
         </p>
 
@@ -262,8 +262,8 @@
                     id='get_info_mail'
                     name='get_info_mail'
             >
-                <option value='Ja' selected>Ja</option>
-                <option value='Nein'>Nein</option>
+                <option value='1' selected>Ja</option>
+                <option value='0'>Nein</option>
             </select>
         </p>
         <p>

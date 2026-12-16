@@ -16,11 +16,11 @@ class Kontakt
     #[ORM\Column(name: "email", type: "string", length: 255, nullable: false)]
     private string $email;
 
-    #[ORM\Column(name: "public", type: "string", length: 255, nullable: false, options: ["default" => "Ja"])]
-    private string $public = 'Ja';
+    #[ORM\Column(name: "public", type: "boolean", nullable: false, options: ["default" => true])]
+    private bool $public = true;
 
-    #[ORM\Column(name: "get_info_mail", type: "string", length: 255, nullable: false, options: ["default" => "Ja"])]
-    private string $getInfoMail = 'Ja';
+    #[ORM\Column(name: "get_info_mail", type: "boolean", nullable: false, options: ["default" => true])]
+    private bool $getInfoMail = true;
 
     #[ORM\ManyToOne(targetEntity: Team::class, inversedBy: "emails")]
     #[ORM\JoinColumn(name: "team_id", referencedColumnName: "team_id")]
@@ -43,24 +43,24 @@ class Kontakt
         return $this;
     }
 
-    public function getPublic(): ?string
+    public function isPublic(): bool
     {
         return $this->public;
     }
 
-    public function setPublic(string $public): self
+    public function setPublic(bool $public): self
     {
         $this->public = $public;
 
         return $this;
     }
 
-    public function getGetInfoMail(): ?string
+    public function isGetInfoMail(): bool
     {
         return $this->getInfoMail;
     }
 
-    public function setGetInfoMail(string $getInfoMail): self
+    public function setGetInfoMail(bool $getInfoMail): self
     {
         $this->getInfoMail = $getInfoMail;
 

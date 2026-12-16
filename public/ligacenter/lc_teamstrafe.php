@@ -43,7 +43,7 @@ if (isset($_POST['strafe_eintragen'])) {
             ->setTeam($team)
             ->setGrund($_POST['grund'])
             ->setProzentsatz($_POST['prozent'])
-            ->setVerwarnung($_POST['verwarnung'] ?? 'Nein')
+            ->setVerwarnung(isset($_POST['verwarnung']))
             ->setSaison(Config::SAISON)
         ;
         $turnier_id = $_POST['turnier'];
@@ -81,7 +81,7 @@ include '../../templates/header.tmp.php';
         <?php foreach ($strafen as $strafe) { ?>
             <tr>
                 <td style="vertical-align: middle"><?= $strafe->getStrafeId() ?></td>
-                <td style="vertical-align: middle"><?= $strafe->getVerwarnung() ?></td>
+                <td style="vertical-align: middle"><?= $strafe->isVerwarnung() ? 'Ja' : 'Nein' ?></td>
                 <td style="white-space: nowrap; vertical-align: middle;"><?= $strafe->getTeam()->getName() ?></td>
                 <td style="vertical-align: middle">
                     <?= $strafe->getGrund() ?>
@@ -105,7 +105,7 @@ include '../../templates/header.tmp.php';
 <h2 class="w3-bottombar w3-border-primary">Teamstrafe / -verwarnung eintragen</h2>
 <form method="POST">
     <p>
-        <input class="w3-check" type="checkbox" value="Ja" name="verwarnung" id="verwarnung" checked="checked">
+        <input class="w3-check" type="checkbox" value="1" name="verwarnung" id="verwarnung" checked="checked">
         <label style="cursor: pointer" class="w3-text-primary w3-hover-text-secondary" for="verwarnung">Es handelt sich um eine Verwarnung</label>
     </p>
     <p>

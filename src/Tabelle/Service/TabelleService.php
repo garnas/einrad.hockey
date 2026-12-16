@@ -189,7 +189,7 @@ class TabelleService
                 'turnier_id' => $turnierId,
                 'team_id' => $team->id(),
                 'teamname' => $team->getName($saison),
-                'ligateam' => $team->isLigaTeam() ? 'Ja' : 'Nein',
+                'ligateam' => $team->isLigaTeam(),
             ];
         }
 

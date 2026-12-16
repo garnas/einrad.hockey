@@ -79,10 +79,10 @@ foreach ([...$turnierTeamNamen, $laTeamName] as $teamName) {
 // -------------------------------------------------------------------------
 $laTeam = (new Team())
     ->setName($laTeamName)
-    ->setLigateam('Ja')
-    ->setAktiv('Ja')
+    ->setLigateam(true)
+    ->setAktiv(true)
     ->setPasswort('nicht-eingeloggt')
-    ->setPasswortGeaendert('Ja');
+    ->setPasswortGeaendert(true);
 $laTeam->setDetails(
     (new Teamdetails())
         ->setTeam($laTeam)
@@ -119,10 +119,10 @@ $teams = [];
 foreach ($turnierTeamNamen as $teamName) {
     $team = (new Team())
         ->setName($teamName)
-        ->setLigateam('Ja')
-        ->setAktiv('Ja')
+        ->setLigateam(true)
+        ->setAktiv(true)
         ->setPasswort('nicht-eingeloggt')
-        ->setPasswortGeaendert('Ja');
+        ->setPasswortGeaendert(true);
     $team->setDetails(
         (new Teamdetails())
             ->setTeam($team)
@@ -147,7 +147,7 @@ $macheTurnier = static function (string $name) use ($teams): Turnier {
         ->setArt('II')
         ->setAusrichter($teams[0])
         ->setBlock('CD')
-        ->setBlockFixed('Nein')
+        ->setBlockFixed(false)
         ->setDatum($datum)
         ->setDatumBis(null)
         ->setSpieltag(1)
@@ -164,7 +164,7 @@ $macheTurnier = static function (string $name) use ($teams): Turnier {
 
     $details = (new Turnierdetails())
         ->setTurnier($turnier)
-        ->setBesprechung('Nein')
+        ->setBesprechung(false)
         ->setHallenname('Playwright Sporthalle')
         ->setHaltestellen('')
         ->setHandy('0123456789')

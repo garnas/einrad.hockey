@@ -51,9 +51,9 @@ use App\Neuigkeit\Service\NeuigkeitPermission;
             <?php endif; ?>
             
             <label for="delete_jpg">Bisheriges Bild löschen:</label><br>
-            <input type='radio' class='w3-radio' id='delete_jpg_ja' name='delete_jpg' value='Ja'>
+            <input type='radio' class='w3-radio' id='delete_jpg_ja' name='delete_jpg' value='1'>
             <label for="delete_jpg_ja">Ja</label><br>
-            <input type='radio' class='w3-radio' id='delete_jpg_nein' name='delete_jpg' value='Nein' checked>
+            <input type='radio' class='w3-radio' id='delete_jpg_nein' name='delete_jpg' value='0' checked>
             <label for="delete_jpg_nein">Nein</label><br>
         </div>
     </div>
@@ -65,9 +65,9 @@ use App\Neuigkeit\Service\NeuigkeitPermission;
             <p><i>Es können nur Dateien im <b>.pdf / .xlsx</b> Format mit bis zu <b>3 MB</b> hochgeladen werden.</i></p>
             <hr>
             <label for="delete_pdf">Bisheriges Dokument löschen:</label><br>
-            <input type='radio' class='w3-radio' id='delete_pdf_ja' name='delete_pdf' value='Ja'>
+            <input type='radio' class='w3-radio' id='delete_pdf_ja' name='delete_pdf' value='1'>
             <label for="delete_pdf_ja">Ja</label><br>
-            <input type='radio' class='w3-radio' id='delete_pdf_nein' name='delete_pdf' value='Nein' checked>
+            <input type='radio' class='w3-radio' id='delete_pdf_nein' name='delete_pdf' value='0' checked>
             <label for="delete_pdf_nein">Nein</label><br>
         </div>
     </div>

@@ -47,8 +47,8 @@ class Turnier
     #[ORM\Column(name: "tblock", type: "string", length: 255, nullable: true)]
     private ?string $block;
 
-    #[ORM\Column(name: "tblock_fixed", type: "string", length: 255, nullable: true)]
-    private ?string $fixed = "Nein";
+    #[ORM\Column(name: "tblock_fixed", type: "boolean", nullable: false, options: ["default" => false])]
+    private bool $fixed = false;
 
     #[ORM\Column(name: "datum", type: "date", nullable: true)]
     private ?DateTime $datum;
@@ -194,7 +194,7 @@ class Turnier
 
     public function hasBesprechung(): bool
     {
-        return $this->getDetails()->getBesprechung() === "Ja";
+        return $this->getDetails()->hasBesprechung();
     }
 
     /**
@@ -370,12 +370,12 @@ class Turnier
         return $this;
     }
 
-    public function getBlockFixed(): ?string
+    public function isBlockFixed(): bool
     {
         return $this->fixed;
     }
 
-    public function setBlockFixed(?string $fixed): self
+    public function setBlockFixed(bool $fixed): self
     {
         $this->fixed = $fixed;
         return $this;

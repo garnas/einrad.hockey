@@ -8,4 +8,4 @@ SELECT
 FROM
     db_localhost.teams_liga
 WHERE
-    aktiv = 'Ja' and ligateam = 'Ja';
+    aktiv = 1 and ligateam = 1;

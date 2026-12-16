@@ -72,7 +72,7 @@ class Stats
                 FROM `spieler` 
                 INNER JOIN teams_liga 
                     ON teams_liga.team_id = spieler.team_id 
-                WHERE teams_liga.aktiv = 'Ja' 
+                WHERE teams_liga.aktiv =  1 
                 AND spieler.schiri >= ?
                 ";
         return db::$db->query($sql, $saison)->esc()->fetch_one() ?? 0;
@@ -160,8 +160,8 @@ class Stats
             AND turniere_liga.phase = 'ergebnis'
             AND turniere_liga.art IN ('I', 'II', 'III')
             AND turniere_liste.liste = 'setzliste'
-            AND teams_liga.aktiv = 'Ja' 
-            AND teams_liga.ligateam = 'Ja'
+            AND teams_liga.aktiv =  1 
+            AND teams_liga.ligateam =  1
             GROUP BY teams_liga.teamname 
             ORDER BY gespielt desc, rand()
             LIMIT ?
@@ -207,7 +207,7 @@ class Stats
                 WHERE (tore_a > tore_b OR penalty_a > penalty_b)
                 AND turniere_liga.saison = ?
                 AND turniere_liga.art IN ('I', 'II', 'III')
-                AND teams_liga.ligateam = 'Ja'
+                AND teams_liga.ligateam =  1
                 GROUP BY team_id_a
                 ORDER BY gew, RAND()
                 ";
@@ -227,7 +227,7 @@ class Stats
                 WHERE (tore_a < tore_b OR penalty_a < penalty_b)
                 AND turniere_liga.saison = ?
                 AND turniere_liga.art IN ('I', 'II', 'III')
-                AND teams_liga.ligateam = 'Ja'
+                AND teams_liga.ligateam =  1
                 GROUP BY team_id_b
                 ORDER BY RAND()
                 ";

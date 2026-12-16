@@ -150,7 +150,7 @@ class TurnierService
         $anmeldung->setTeam($team)
             ->setListe('setzliste')
             ->setTurnier($turnier)
-            ->setFreilosGesetzt('Nein');
+            ->setFreilosGesetzt(false);
         $turnier->getListe()->add($anmeldung);
         $turnier->getLogService()->addLog("Auf Setzliste: " . $team->getName() . " " . BlockService::toString($team));
     }
@@ -177,7 +177,7 @@ class TurnierService
         $anmeldung->setTeam($team)
             ->setListe('warteliste')
             ->setTurnier($turnier)
-            ->setFreilosGesetzt('Nein')
+            ->setFreilosGesetzt(false)
             ->setPositionWarteliste($positionWarteliste);
 
         $turnier->getListe()->add($anmeldung);
@@ -382,9 +382,9 @@ class TurnierService
                 'teamname' => $team->getName($turnier->getSaison()),
                 'wertigkeit' => TabelleService::getTeamWertigkeit($teamId, $turnier->getSpieltag() - 1, $turnier->getSaison()),
                 'tblock' => TabelleService::getTeamBlock($teamId, $turnier->getSpieltag() - 1),
-                'freilos_gesetzt' => $anmeldung->getFreilosGesetzt(),
+                'freilos_gesetzt' => $anmeldung->hasFreilosGesetzt(),
                 'details' => [
-                    'ligateam' => $team->getLigateam(),
+                    'ligateam' => $team->isLigaTeam(),
                     'ligavertreter' => $team->getDetails()?->getLigavertreter(),
                     'trikot_farbe_1' => $team->getDetails()?->getTrikotFarbe1(),
                     'trikot_farbe_2' => $team->getDetails()?->getTrikotFarbe2(),

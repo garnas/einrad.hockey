@@ -32,8 +32,8 @@ class SchiriErgebnis
     #[ORM\Column(name: "test_level", type: "string", length: 0, nullable: true)]
     private ?string $testLevel;
 
-    #[ORM\Column(name: "bestanden", type: "string", length: 0, nullable: true)]
-    private ?string $bestanden;
+    #[ORM\Column(name: "bestanden", type: "boolean", nullable: true)]
+    private ?bool $bestanden;
 
     #[ORM\Column(name: "kommentar", type: "string", length: 500, nullable: true)]
     private ?string $kommentar;
@@ -124,12 +124,12 @@ class SchiriErgebnis
         return $this;
     }
 
-    public function getBestanden(): ?string
+    public function getBestanden(): ?bool
     {
         return $this->bestanden;
     }
 
-    public function setBestanden(?string $bestanden): self
+    public function setBestanden(?bool $bestanden): self
     {
         $this->bestanden = $bestanden;
         return $this;
@@ -137,7 +137,7 @@ class SchiriErgebnis
 
     public function isBestanden(): bool
     {
-        return $this->bestanden === "Ja";
+        return $this->bestanden === true;
     }
 
     public function getKommentar(): ?string

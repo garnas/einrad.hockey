@@ -10,7 +10,7 @@ require_once '../../logic/session_la.logic.php'; //Auth
 
 $sql = "
             SELECT * FROM teams_liga inner join teams_details td on teams_liga.team_id = td.team_id
-            WHERE aktiv = 'Ja' 
+            WHERE aktiv =  1 
             ";
 $result = db::$db->query($sql)->fetch();
 

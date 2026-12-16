@@ -13,7 +13,7 @@ class TurnierberichtTest extends TestCase
         $turnier_stub = $this->createStub(Turnier::class);
 
         $bericht = new Turnierbericht($turnier_stub);
-        $this->assertEquals(expected: 'Nein', actual: $bericht->getKaderUeberprueft());
+        $this->assertEquals(expected: false, actual: $bericht->isKaderUeberprueft());
         $this->assertEquals(expected: '', actual: $bericht->getBericht());
         $this->assertEquals(expected: $turnier_stub, actual: $bericht->getTurnier());
     }
@@ -37,11 +37,11 @@ class TurnierberichtTest extends TestCase
         $turnier_stub = $this->createStub(Turnier::class);
 
         $bericht = new Turnierbericht($turnier_stub);
-        $this->assertEquals(expected: 'Nein', actual: $bericht->getKaderUeberprueft());
-        $bericht->setKaderUeberprueft('Ja');
-        $this->assertEquals(expected: 'Ja', actual: $bericht->getKaderUeberprueft());
-        $bericht->setKaderUeberprueft('Nein');
-        $this->assertEquals(expected: 'Nein', actual: $bericht->getKaderUeberprueft());
+        $this->assertEquals(expected: false, actual: $bericht->isKaderUeberprueft());
+        $bericht->setKaderUeberprueft(true);
+        $this->assertEquals(expected: true, actual: $bericht->isKaderUeberprueft());
+        $bericht->setKaderUeberprueft(false);
+        $this->assertEquals(expected: false, actual: $bericht->isKaderUeberprueft());
     }
 
     public function testTurnier(): void

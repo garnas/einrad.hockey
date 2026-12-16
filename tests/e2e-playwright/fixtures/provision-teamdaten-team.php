@@ -30,10 +30,10 @@ foreach ([$teamName, $soloTeamName] as $existingTeamName) {
 
 $team = (new Team())
     ->setName($teamName)
-    ->setLigateam('Ja')
-    ->setAktiv('Ja')
+    ->setLigateam(true)
+    ->setAktiv(true)
     ->setPasswort($teamPasswort)
-    ->setPasswortGeaendert('Ja'); // Sonst Redirect zu tc_pw_aendern.php
+    ->setPasswortGeaendert(true); // Sonst Redirect zu tc_pw_aendern.php
 $team->setDetails(
     (new Teamdetails())
         ->setTeam($team)
@@ -44,15 +44,15 @@ TeamRepository::get()->speichern($team);
 // Zwei E-Mail-Adressen, damit sowohl das Ändern der Sichtbarkeit als auch das Löschen
 // einer von mehreren E-Mail-Adressen getestet werden kann.
 $kontakte = new Kontakt($team->id());
-$kontakte->set_email('team-a@playwright-test.de', 'Ja', 'Ja');
-$kontakte->set_email('team-b@playwright-test.de', 'Nein', 'Nein');
+$kontakte->set_email('team-a@playwright-test.de', true, true);
+$kontakte->set_email('team-b@playwright-test.de', false, false);
 
 $soloTeam = (new Team())
     ->setName($soloTeamName)
-    ->setLigateam('Ja')
-    ->setAktiv('Ja')
+    ->setLigateam(true)
+    ->setAktiv(true)
     ->setPasswort($teamPasswort)
-    ->setPasswortGeaendert('Ja');
+    ->setPasswortGeaendert(true);
 $soloTeam->setDetails(
     (new Teamdetails())
         ->setTeam($soloTeam)
@@ -61,7 +61,7 @@ $soloTeam->setDetails(
 TeamRepository::get()->speichern($soloTeam);
 
 $soloKontakte = new Kontakt($soloTeam->id());
-$soloKontakte->set_email('solo@playwright-test.de', 'Ja', 'Ja');
+$soloKontakte->set_email('solo@playwright-test.de', true, true);
 
 echo json_encode([
     'teamName' => $teamName,

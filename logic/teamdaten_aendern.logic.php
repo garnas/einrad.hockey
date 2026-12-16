@@ -73,13 +73,15 @@ if (isset($_POST['teamdaten_aendern'])) {
 
     // Emails
     foreach ($emails as $email) {
-        if ($email['public'] != ($_POST['public' . $email['teams_kontakt_id']] ?? '')) { //TODO in Array Umwandeln
-            $kontakte->set_public($email['teams_kontakt_id'], $_POST['public' . $email['teams_kontakt_id']]);
+        $public = ($_POST['public' . $email['teams_kontakt_id']] ?? '') === '1';
+        if ((bool) $email['public'] !== $public) { //TODO in Array Umwandeln
+            $kontakte->set_public($email['teams_kontakt_id'], $public);
         }
-        if ($email['get_info_mail'] != ($_POST['info' . $email['teams_kontakt_id']] ?? '')) {
-            $kontakte->set_info($email['teams_kontakt_id'], $_POST['info' . $email['teams_kontakt_id']]);
+        $info = ($_POST['info' . $email['teams_kontakt_id']] ?? '') === '1';
+        if ((bool) $email['get_info_mail'] !== $info) {
+            $kontakte->set_info($email['teams_kontakt_id'], $info);
         }
-        if ("Ja" == ($_POST['delete' . $email['teams_kontakt_id']]) ?? '') {
+        if (($_POST['delete' . $email['teams_kontakt_id']] ?? '') === '1') {
             if ($kontakte->delete_email($email['teams_kontakt_id'])) {
                 Html::info($email['email'] . " wurde gelöscht");
             } else {
@@ -95,8 +97,8 @@ if (isset($_POST['teamdaten_aendern'])) {
 // Verarbeitung des Formulars zum Eintragen einer Email
 if (isset($_POST['neue_email'])) {
     $email = $_POST['email'];
-    $infomail = $_POST['get_info_mail'];
-    $public = $_POST['public'];
+    $infomail = ($_POST['get_info_mail'] ?? '') === '1';
+    $public = ($_POST['public'] ?? '') === '1';
 
     if (filter_var($email, \FILTER_VALIDATE_EMAIL) && !empty($email)) {
         $kontakte->set_email($email, $public, $infomail);

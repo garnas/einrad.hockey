@@ -31,8 +31,8 @@ class Spieler
     #[ORM\Column(name: "schiri", type: "integer", nullable: true)]
     private ?int $schiri;
 
-    #[ORM\Column(name: "junior", type: "string", length: 0, nullable: true)]
-    private ?string $junior;
+    #[ORM\Column(name: "junior", type: "boolean", nullable: false, options: ["default" => false])]
+    private bool $junior = false;
 
     #[ORM\Column(name: "letzte_saison", type: "integer", nullable: true)]
     private ?int $letzteSaison;
@@ -121,12 +121,7 @@ class Spieler
         return $this;
     }
 
-    public function getJunior(): ?string
-    {
-        return $this->junior;
-    }
-
-    public function setJunior(?string $junior): self
+    public function setJunior(bool $junior): self
     {
         $this->junior = $junior;
 
@@ -171,7 +166,7 @@ class Spieler
 
     public function isJunior(): bool
     {
-        return $this->junior === "Ja";
+        return $this->junior;
     }
 
     public function isSchiri(): bool
