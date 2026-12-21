@@ -71,14 +71,14 @@ include "../../templates/header.tmp.php";
             <h3>Neues Ligateam</h3>
 
             <label class="w3-text-primary" for="teamname">Teamname:</label><br>
-            <input required class="w3-input w3-border w3-border-primary" type="text" id="teamname" value="<?= $_POST["teamname"] ?? "" ?>" name="teamname">
+            <input required class="w3-input w3-border w3-border-primary" type="text" id="teamname" value="<?= e($_POST["teamname"] ?? "") ?>" name="teamname">
             <p>
                 <label class="w3-text-primary" for="passwort">Passwort:</label><br>
-                <input required class="w3-input w3-border w3-border-primary" type="text" id="passwort" value="<?= $_POST["passwort"] ?? "" ?>" name="passwort">
+                <input required class="w3-input w3-border w3-border-primary" type="text" id="passwort" value="<?= e($_POST["passwort"] ?? "") ?>" name="passwort">
             </p>
             <p>
                 <label class="w3-text-primary" for="email">E-Mail:</label><br>
-                <input required class="w3-input w3-border w3-border-primary" type="email" id="email" value="<?= $_POST["email"] ?? "" ?>" name="email">
+                <input required class="w3-input w3-border w3-border-primary" type="email" id="email" value="<?= e($_POST["email"] ?? "") ?>" name="email">
             </p>
             <p>
                 <input class="w3-check" type="checkbox" id="mit_freilos" name="mit_freilos" checked value="Ja">

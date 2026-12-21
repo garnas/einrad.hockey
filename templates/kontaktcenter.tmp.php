@@ -97,7 +97,7 @@ if (empty($_SESSION[$list_id ?? '']['emails'])): ?>
             <?php endif; ?>
             <p>
                 <label class="" for="betreff"><b><i class="material-icons">label_outline</i> Betreff</b></label>
-                <input class="w3-input w3-border w3-border-primary" type="text" id="betreff" name="betreff" value="<?=$_POST['betreff'] ?? ''?>" required>
+                <input class="w3-input w3-border w3-border-primary" type="text" id="betreff" name="betreff" value="<?= e($_POST['betreff'] ?? '') ?>" required>
             </p>
             <p>
                 <label class="" for="text"><b><i class="material-icons">subject</i> Text</b></label>

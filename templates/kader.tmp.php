@@ -207,7 +207,7 @@ use App\Team\Service\TeamSnippets;
             <p>
                 <label class="w3-text-primary" for="vorname">Vorname</labeL>
                 <input class="w3-input w3-border w3-border-primary"
-                       value="<?= $_POST['vorname'] ?? '' ?>"
+                       value="<?= e($_POST['vorname'] ?? '') ?>"
                        type="text"
                        name="vorname"
                        id="vorname"
@@ -218,7 +218,7 @@ use App\Team\Service\TeamSnippets;
                 <label class="w3-text-primary" for="nachname">Nachname</labeL>
                 <input class="w3-input w3-border w3-border-primary"
                        type="text"
-                       value="<?= $_POST['nachname'] ?? '' ?>"
+                       value="<?= e($_POST['nachname'] ?? '') ?>"
                        name="nachname"
                        id="nachname"
                        autocomplete="off"
@@ -227,7 +227,7 @@ use App\Team\Service\TeamSnippets;
             <p>
                 <label class="w3-text-primary" for="jahrgang">Jahrgang</labeL>
                 <input class="w3-input w3-border w3-border-primary"
-                       value="<?= $_POST['jahrgang'] ?? '' ?>"
+                       value="<?= e($_POST['jahrgang'] ?? '') ?>"
                        placeholder="vierstellig"
                        type="number"
                        name="jahrgang"
@@ -238,7 +238,7 @@ use App\Team\Service\TeamSnippets;
             <p>
                 <label class="w3-text-primary" for="geschlecht">Geschlecht</labeL>
                 <select style="height:40px" class='w3-input w3-border w3-border-primary' name='geschlecht' id='geschlecht'>
-                    <option <?= $_POST['geschlecht'] ?? 'selected' ?> disabled>Bitte wählen</option>
+                    <option <?= isset($_POST['geschlecht']) ? '' : 'selected' ?> disabled>Bitte wählen</option>
                     <option <?php if (($_POST['geschlecht'] ?? null) === 'm') { ?>selected<?php } ?> value='m'>m</option>
                     <option <?php if (($_POST['geschlecht'] ?? null) === 'w') { ?>selected<?php } ?> value='w'>w</option>
                     <option <?php if (($_POST['geschlecht'] ?? null) === 'd') { ?>selected<?php } ?> value='d'>d</option>

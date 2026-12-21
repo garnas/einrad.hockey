@@ -56,6 +56,13 @@ if (isset($_POST['eintragen'])) {
 }
 $gesuche = LigaKarte::get_all_gesuche();
 
+// Gibt einen Text als JavaScript-String inkl. Anführungszeichen aus. HTML-Escaping allein reicht im Skript nicht aus,
+// da z. B. \x3c in einem JavaScript-String wieder zu < wird. Der Text muss trotzdem schon für HTML escaped sein.
+$js = static fn(mixed $text): string => json_encode(
+    (string) $text,
+    \JSON_HEX_TAG | \JSON_HEX_AMP | \JSON_HEX_APOS | \JSON_HEX_QUOT | \JSON_THROW_ON_ERROR,
+);
+
 /////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////LAYOUT///////////////////////////////////
 /////////////////////////////////////////////////////////////////////////////
@@ -90,19 +97,19 @@ include '../../templates/header.tmp.php';
     <p><i>Hinweis: Alle hier eingebenen Daten werden ein Jahr lang veröffentlicht. Schreibe <?=Html::mailto(Env::LAMAIL)?> an, um deinen Eintrag zu löschen.</i></p>
     <p>
       <label for="kontakt" class="w3-text-primary">Name</label>
-      <input required type="text" class="w3-input w3-border-primary" name="name" id="name" value="<?=$_POST['name'] ?? ''?>">
+      <input required type="text" class="w3-input w3-border-primary" name="name" id="name" value="<?= e($_POST['name'] ?? '') ?>">
     </p>
     <p>
       <label for="kontakt" class="w3-text-primary">PLZ</label>
-      <input required type="number" class="w3-input  w3-border-primary" name="plz" id="plz" value="<?=$_POST['plz'] ?? ''?>">
+      <input required type="number" class="w3-input  w3-border-primary" name="plz" id="plz" value="<?= e($_POST['plz'] ?? '') ?>">
     </p>
     <p>
       <label for="kontakt" class="w3-text-primary">Ort</label>
-      <input required type="text" class="w3-input  w3-border-primary" name="ort" id="ort" value="<?=$_POST['ort'] ?? ''?>">
+      <input required type="text" class="w3-input  w3-border-primary" name="ort" id="ort" value="<?= e($_POST['ort'] ?? '') ?>">
     </p>
     <p>
       <label for="kontakt" class="w3-text-primary">Kontakt (E-Mail, Handy o. ä.)</label>
-      <input required type="text" class="w3-input  w3-border-primary" name="kontakt" id="kontakt" value="<?=$_POST['kontakt'] ?? ''?>">
+      <input required type="text" class="w3-input  w3-border-primary" name="kontakt" id="kontakt" value="<?= e($_POST['kontakt'] ?? '') ?>">
     </p>
     <p>
       <input type="submit" class="w3-button w3-block w3-tertiary" value="Eintragen" name="eintragen">
@@ -139,9 +146,9 @@ function initMap() {
     '<div id="content">'+
         '<div id="siteNotice">'+
         '</div>'+
-        '<h5 class="w3-text-primary"><?=$team['teamname']?></h5>'+
+        '<h5 class="w3-text-primary">'+<?=$js($team['teamname'])?>+'</h5>'+
         '<div class="w3-bottombar"></div>'+
-            '<p><?=$team['plz'] . " " . $team['ort']?></p>'+
+            '<p>'+<?=$js($team['plz'] . " " . $team['ort'])?>+'</p>'+
             '<a href="teams.php#<?=$team['team_id']?>" class="no w3-text-primary w3-hover-text-secondary" style="white-space: nowrap;" >Zur Kontaktliste </a>'+
         '</div>';
 
@@ -152,7 +159,7 @@ function initMap() {
     var marker<?=$team['team_id']?> = new google.maps.Marker({
     position: {<?='lat: ' . $team['LAT'] . ', lng: ' . $team['Lon'] ?>},
     map: map,
-    title: '<?=$team['verein'] ?: $team['ort']?>'
+    title: <?=$js($team['verein'] ?: $team['ort'])?>
     });
 
     marker<?=$team['team_id']?>.addListener('click', function() {
@@ -169,9 +176,9 @@ function initMap() {
         '<div id="siteNotice">'+
         '</div>'+
         '<h5 class="w3-bottombar w3-border-tertiary">Mitspieler gesucht!</h5>'+
-            '<p>Name: <?=$gesuch['r_name']?></p>'+
-            '<p>Kontakt: <?=$gesuch['kontakt']?></p>'+
-            '<p>Ort: <?=$gesuch['plz'] . ' ' . $gesuch['ort']?></p>'+
+            '<p>Name: '+<?=$js($gesuch['r_name'])?>+'</p>'+
+            '<p>Kontakt: '+<?=$js($gesuch['kontakt'])?>+'</p>'+
+            '<p>Ort: '+<?=$js($gesuch['plz'] . ' ' . $gesuch['ort'])?>+'</p>'+
         '</div>';
 
     var sinfowindow<?=$gesuch['gesuch_id']?> = new google.maps.InfoWindow({
@@ -184,7 +191,7 @@ function initMap() {
     var smarker<?=$gesuch['gesuch_id']?> = new google.maps.Marker({
     position: {<?='lat: ' . $gesuch['LAT'] . ', lng: ' . $gesuch['Lon'] ?>},
     map: map,
-    title: '<?=$gesuch['r_name']?>',
+    title: <?=$js($gesuch['r_name'])?>,
     //label: 'S',
     icon: image
     });
@@ -202,7 +209,7 @@ function initMap() {
     '<div id="content">'+
         '<div id="siteNotice">'+
         '</div>'+
-        '<h5 class="w3-text-primary"><?=TeamRepository::get()->team(435)->getName()?></h5>'+
+        '<h5 class="w3-text-primary">'+<?=$js(e(TeamRepository::get()->team(435)->getName()))?>+'</h5>'+
         '<div class="w3-bottombar"></div>'+
             '<p>412 01 Litoměřice, Tschechien</p>'+
             '<a href="teams.php#435" class="no w3-text-primary w3-hover-text-secondary" style="white-space: nowrap;" >Zur Kontaktliste </a>'+
@@ -226,7 +233,7 @@ function initMap() {
     '<div id="content">'+
         '<div id="siteNotice">'+
         '</div>'+
-        '<h5 class="w3-text-primary"><?=TeamRepository::get()->team(262)->getName()?></h5>'+
+        '<h5 class="w3-text-primary">'+<?=$js(e(TeamRepository::get()->team(262)->getName()))?>+'</h5>'+
         '<div class="w3-bottombar"></div>'+
             '<p>Prag, Tschechien</p>'+
             '<a href="teams.php#262" class="no w3-text-primary w3-hover-text-secondary" style="white-space: nowrap;" >Zur Kontaktliste </a>'+

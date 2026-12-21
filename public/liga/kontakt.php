@@ -111,7 +111,7 @@ include '../../templates/header.tmp.php';
                        type="text"
                        id="name"
                        name="name"
-                       value="<?= $_POST['name'] ?? '' ?>"
+                       value="<?= e($_POST['name'] ?? '') ?>"
                        required
                 >
             </p>
@@ -124,7 +124,7 @@ include '../../templates/header.tmp.php';
                        type="email"
                        id="absender"
                        name="absender"
-                       value="<?= $_POST['absender'] ?? '' ?>"
+                       value="<?= e($_POST['absender'] ?? '') ?>"
                        required
                 >
             </p>
@@ -137,7 +137,7 @@ include '../../templates/header.tmp.php';
                        type="text"
                        id="betreff"
                        name="betreff"
-                       value="<?= $_POST['betreff'] ?? '' ?>"
+                       value="<?= e($_POST['betreff'] ?? '') ?>"
                        required
                 >
             </p>
@@ -151,7 +151,7 @@ include '../../templates/header.tmp.php';
                           id="text"
                           name="text"
                           required
-                ><?= $_POST['text'] ?? '' ?></textarea>
+                ><?= e($_POST['text'] ?? '') ?></textarea>
             </p>
             <!-- Captcha -->
             <p>
@@ -175,7 +175,7 @@ include '../../templates/header.tmp.php';
                        name="captcha"
                        placeholder="Captcha eingeben"
                        style="width: 200px;"
-                       value="<?= $_POST['captcha'] ?? '' ?>"
+                       value="<?= e($_POST['captcha'] ?? '') ?>"
                        required
                 >
             </p>
