@@ -81,7 +81,7 @@ include Env::BASE_PATH . '/templates/header.tmp.php'; ?>
             <?=Html::icon("account_circle")?> Login
         </label>
         <input class="w3-input w3-border-primary"
-               value="<?= $_POST['loginname'] ?? '' ?>"
+               value="<?= e($_POST['loginname'] ?? '') ?>"
                type="text"
                id="login"
                name="loginname"

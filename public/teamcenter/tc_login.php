@@ -53,7 +53,7 @@ include '../../templates/header.tmp.php'; ?>
             <i class="material-icons">group</i>
             Team:</label>
         <input class="w3-input w3-border-primary"
-               value="<?= $_POST['teamname'] ?? '' ?>"
+               value="<?= e($_POST['teamname'] ?? '') ?>"
                placeholder="Team"
                type="text"
                list="teams"

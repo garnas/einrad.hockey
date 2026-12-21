@@ -13,7 +13,7 @@ use App\Neuigkeit\Service\NeuigkeitPermission;
     <div class="w3-section">
         <div class="w3-border w3-border-primary" style="padding: 16px;">
             <label for="titel">Titel (Optional)</label>
-            <input class="w3-input w3-border w3-border-grey" type="text" id="titel" name="titel" placeholder="Titel der Neuigkeit" value="<?=$_POST['titel'] ?? ''?>" >
+            <input class="w3-input w3-border w3-border-grey" type="text" id="titel" name="titel" placeholder="Titel der Neuigkeit" value="<?= e($_POST['titel'] ?? '') ?>" >
         </div>
     </div>
 
@@ -46,7 +46,7 @@ use App\Neuigkeit\Service\NeuigkeitPermission;
             
             <?php if (NeuigkeitPermission::canEmbedLink()):?>
                 <label for="bild_verlinken">Bild verlinken (Optional)</label><br>
-                <input class="w3-input w3-border w3-border-grey" placeholder="Link angeben" type="url" id="bild_verlinken" name="bild_verlinken" value="<?=$_POST['bild_verlinken'] ?? ''?>" >
+                <input class="w3-input w3-border w3-border-grey" placeholder="Link angeben" type="url" id="bild_verlinken" name="bild_verlinken" value="<?= e($_POST['bild_verlinken'] ?? '') ?>" >
             <?php endif; ?>
 
         </div>

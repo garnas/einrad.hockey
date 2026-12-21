@@ -90,19 +90,19 @@ include '../../templates/header.tmp.php';
     <p><i>Hinweis: Alle hier eingebenen Daten werden ein Jahr lang veröffentlicht. Schreibe <?=Html::mailto(Env::LAMAIL)?> an, um deinen Eintrag zu löschen.</i></p>
     <p>
       <label for="kontakt" class="w3-text-primary">Name</label>
-      <input required type="text" class="w3-input w3-border-primary" name="name" id="name" value="<?=$_POST['name'] ?? ''?>">
+      <input required type="text" class="w3-input w3-border-primary" name="name" id="name" value="<?= e($_POST['name'] ?? '') ?>">
     </p>
     <p>
       <label for="kontakt" class="w3-text-primary">PLZ</label>
-      <input required type="number" class="w3-input  w3-border-primary" name="plz" id="plz" value="<?=$_POST['plz'] ?? ''?>">
+      <input required type="number" class="w3-input  w3-border-primary" name="plz" id="plz" value="<?= e($_POST['plz'] ?? '') ?>">
     </p>
     <p>
       <label for="kontakt" class="w3-text-primary">Ort</label>
-      <input required type="text" class="w3-input  w3-border-primary" name="ort" id="ort" value="<?=$_POST['ort'] ?? ''?>">
+      <input required type="text" class="w3-input  w3-border-primary" name="ort" id="ort" value="<?= e($_POST['ort'] ?? '') ?>">
     </p>
     <p>
       <label for="kontakt" class="w3-text-primary">Kontakt (E-Mail, Handy o. ä.)</label>
-      <input required type="text" class="w3-input  w3-border-primary" name="kontakt" id="kontakt" value="<?=$_POST['kontakt'] ?? ''?>">
+      <input required type="text" class="w3-input  w3-border-primary" name="kontakt" id="kontakt" value="<?= e($_POST['kontakt'] ?? '') ?>">
     </p>
     <p>
       <input type="submit" class="w3-button w3-block w3-tertiary" value="Eintragen" name="eintragen">
